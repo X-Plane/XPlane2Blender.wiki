@@ -2,7 +2,7 @@ h2. XPlane2Blender 3.10 final
 
 * fix current bugs
 * Feature: Cockpit texture according to selected texture in uv-editor
-* ...
+* Lighting groups: allow Blender to store information to swap LIT textures with daytime textures through dataref manipulation.
 
 
 h2. XPlane2Blender 3.2
