@@ -67,6 +67,15 @@ Cons:
 * Feature still needs some documentation, but not as much as proposal A.
 
 
+h2. Materials
+
+The OBJ-Format has support for a couple of material attributes like shiness, ambient and diffuse colors and so on. Further on there are a couple of OBJ-Attributes that could be threaten as part of the material too, as they are bound to the visual appearance of an object. Those attributes are for example the light_level, which controls the blending of day and night textures for an object.
+
+h3. Workflow proposal A
+
+All OBJ-Attributes that change visible appearance of an object in some way, should be placed into the Materials tab/context of an Object under the "X-Plane" panel. This way we get a clear detachment of X-Plane attribute types. This concept would demand to put Attributes for animation and mesh deformation into the according tabs/contexts of an object.
+
+
 h2. Lights
 
 h3. Workflow proposal A
