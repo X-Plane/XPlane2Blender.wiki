@@ -20,6 +20,16 @@ h4. Properties
 * XPlaneCommands
 * XPlaneStates
 
+h3. XPlaneHeader
+
+This class collects and holds information about the OBJ-Header and its attributes.
+
+h4. Properties
+
+* version (the OBJ-Version)
+* mode (default or cockpit)
+* attributes (a list of attributes for this OBJ, e.g. TEXTURE, TEXTURE_LIT)
+
 h3. XPlanePrimitive
 
 This class holds relevant information about each primitive to export. In the export process we iterate through each of the primitives and create the tables (vertexes,indexes,commands) from them. After that the actuall writing process starts by itterating through the tables.
