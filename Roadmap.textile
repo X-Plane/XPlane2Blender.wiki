@@ -2,7 +2,7 @@ h2. Blender2XPlane 3.10 final
 
 # -fix current known bugs-
 # -Feature: Cockpit texture according to selected texture in uv-editor-
-# Lighting groups: allow Blender to store ATTR_light_level information to swap LIT textures with daytime textures through datarefs.
+# -Lighting groups: allow Blender to store ATTR_light_level information to swap LIT textures with daytime textures through datarefs.-
 # Work on "XPlaneImport.py" and "XPlaneImportPlane.py" to support v9 planes.
 # Clean up and streamline code wherever possible
 # announce official release of 3.10 final
