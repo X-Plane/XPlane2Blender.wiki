@@ -7,7 +7,9 @@ The original script was created by Marginal from the x-plane.org forums some tim
 The port to Blender 2.5 should include a refacture in terms of workflow and internal data-structures to make the script more usable and flexible to adopt faster to future versions of X-Plane.
 
 
-[[Roadmap]]
-[[Workflow proposal]]
-[[Feature proposal]]
-[[Coding proposal]]
+Check out the following wiki pages to get a brief overview of what will be and what already has been done:
+
+* [[Roadmap]]
+* [[Workflow proposal]]
+* [[Feature proposal]]
+* [[Coding proposal]]
