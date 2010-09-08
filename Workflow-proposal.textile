@@ -86,3 +86,15 @@ In X-Plane the cockpit OBJ makes a difference to the other OBJs as it can use 2 
 The v3.10 requested the cockpit to reside in its very own blend-file, however the best way should be to create a way allowing the cockpit to be within any blend the user wants it to be, even in the same as the rest of the plane.
 
 No workflow proposals yet. Please add some.
+
+Danklaue: So far the workflow has been that each .obj file had to be treated as a completely separate .blend file throughout.  This also meant, that a cockpit object was dealt with in a separate .blend file, following separate "cockpit object" rules (including multiple textures, panel regions, manipulators, etc.)  I would propose the easiest way to integrate cockpit objects into the workflow is to make an exception with them, and not expect to be able to work with the cockpit object in the same .blend file as with all the other objects.  
+
+My workflow would look like this:
+
+-have 2 .blend files per plane: one is the "XXXX_cockpit.blend" file in the same directory as the .acf file. The other one is the "Objects.blend" file, located in the "objects" folder.  
+
+-The "Objects.blend" file contains all exterior aircraft parts, and exports them as separate objects, depending on their texture.  
+
+-the "XXXX_cockpit.blend" file gets exported as the "XXXX_cockpit.obj" file, textured appropriately with either the "XXXX_cockpit.png" or the "panel.png" texture.
+
+-Working on the "XXXX_cockpit.blend" file will mean, storing the exterior of the plane in another layer, either as a linked database, or as a separately imported one.  This should be fine, as normally the only time you really need to co-ordinate between objects like that is at exactly the geometric points at which the cockpit object meets the other objects bordering it.
