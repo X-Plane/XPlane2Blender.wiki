@@ -1,17 +1,32 @@
 h2. Mesh Export
 
-Mesh Export should be accomplished by the regular way using the File->Export menu. However it is in question if we are always exporting a single OBJ-File or multiple depending on used textures or X-Plane specific settings in the blend-file.
+Mesh Export should be accomplished by the regular way using the File->Export menu. However, it is in question if we are always exporting a single OBJ-File or multiple depending on used textures or X-Plane specific settings in the blend-file.
 
 h2. Level of Detail (LOD)
 
-The old v3.10 was using the blender layers 1-3 for exporting various levels of detail. As users might spread their plane onto the blender layers to keep the file more organized this method should be reconsidered.
+The old v3.10 was using the blender layers 1-3 for exporting various levels of detail. As users might spread their plane onto the blender layers to keep the file more organized this method should be reconsidered.  
 
 No workflow proposals at the moment. Please add some.
 
+Danklaue: If layers 1-3 are NOT used for LOD, there needs to be a clear alternative option for users who would like to tap into the LOD feature.
 
 h2. Textures
 
-X-Planes OBJ-Format allows only one texture per OBJ, so this is the guideline we have to keep with. An OBJ also allows for one so called LIT-Texture which is used as a night texture and will be blended smoothly over the regular texture as night comes in. Since v9 the OBJ allows the usage of a normal-map texture who's alpha-channel will also control the shinness of the material. So we have a total of 3 textures to deal with per OBJ.
+X-Planes OBJ-Format allows only one texture per OBJ, so this is the guideline we have to keep with. An OBJ also allows for one so called LIT-Texture which is used as a night texture and will be blended over the regular texture as night comes in. This is the LIT texture's default behavior in X-Plane.  It can be overridden with dataref controllers.  A daytime texture can be swapped for the LIT texture either in its entirety, or different knobs could be used to swap different meshes' daytime texture for LIT textures. This is used to light up certain parts of the plane with knobs or buttons.  
+
+Since v9 the OBJ allows the usage of a normal-map texture, whose alpha-channel will also control the shininess of the material. So we have a total of 3 textures to deal with per OBJ.  It is important to follow the correct naming convention for the .obj format and keep them in the "objects" folder for X-Plane to load them properly. Ideally, the name given to the .obj file should also be used in all 3 textures, to avoid any confusion.  So, for example, in the "objects" folder you could find the following files for a plane's fuselage and wings:
+
+fuselage.obj
+fuselage.png
+fuselage_LIT.png
+fuselage_NML.png
+
+wings.obj
+wings.png
+wings_LIT.png
+wings_NML.png
+
+
 
 h3. Workflow proposal A
 
@@ -24,13 +39,17 @@ Cons:
 * Feature must be documented very clearly as it is not self-explanatory.
 * How will normal-maps and LIT-maps be handled?
 
+Danklaue: Normal maps and LIT maps are handled (as is the OBJ format convention) via naming and directory structure. (Mentioned above).
+
 
 h3. Workflow proposal B
 
 One texture will be assigned to a group of objects parented to an Empty. The Empty will contain a custom property holding the name of the texture that will be used for export.
 
 Pros:
-* Feature is more or less self explanatory due to distinct input fields in the X-Plane panel of an object.
+* Feature is more or less self explanatory due to distinct input fields in the X-Plane panel of an object.  
+
+Danklaue: The method of parenting objects in Blender to an Empty to control custom properties is not self-explanatory, nor is it immediately intuitive.  This feature would have to be documented as well.  
 
 Cons:
 * No visual feedback within Blender as the user has to assign the correct texture to each of the child objects manually to see how it will look in X-Plane.
