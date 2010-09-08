@@ -9,14 +9,14 @@ h2. Blender2XPlane 3.10 final
 
 h2. Blender2XPlane 3.2
 
-# Define workflow(s).
-# Define UI paradigms.
+# Define workflow(s). (80%)
+# Define UI paradigms. (10%)
 # See what of the old code can be ported and what has to be refactured.
-# Bring back basic OBJ-Export (meshes only) without additional support for textures, lights, animations ...
-# Bring back texture support.
-# Bring back light support.
-# Bring back animation support.
-# Bring back manipulator support.
+# Bring back basic OBJ-Export (meshes only) without additional support for textures, lights, animations ... (80%)
+# Bring back texture support. (100%)
+# Bring back light support. (50%)
+# Bring back animation support. (0%)
+# Bring back manipulator support. (0%)
 # Testing and bugfixing.
 # Add new features.
 # Testing and bugfixing.
