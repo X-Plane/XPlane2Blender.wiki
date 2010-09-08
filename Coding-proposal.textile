@@ -22,7 +22,7 @@ h4. Properties
 
 h3. XPlanePrimitive
 
-This class holds relevant information about each primitive to export. In the export process we iterate through each of the primitives and create the tables from them.
+This class holds relevant information about each primitive to export. In the export process we iterate through each of the primitives and create the tables (vertexes,indexes,commands) from them. After that the actuall writing process starts by itterating through the tables.
 
 h4. Properties
 
