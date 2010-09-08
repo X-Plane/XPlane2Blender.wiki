@@ -8,3 +8,6 @@ h2. XPlane2Blender 3.10 final
 h2. XPlane2Blender 3.2
 
 * Port to Blender 2.5
+*Take advantage of Blender 2.5's Python 3 support and its ability to assign attributes to objects via the "Custom Properties" feature.
+*Re-structure animations, manipulators, lighting groups, hidden parts, etc. to not necessarily depend on bone-parenting.
+*Work on an overhauled Blender workflow, which allows the entire plane to be worked on simultaneously, but different plane parts can be re-directed to different .obj output files, depending on parenting relationships.
