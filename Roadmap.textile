@@ -1,4 +1,4 @@
-h2. XPlane2Blender 3.10 final
+h2. Blender2XPlane 3.10 final
 
 # -fix current known bugs-
 # -Feature: Cockpit texture according to selected texture in uv-editor-
@@ -7,7 +7,7 @@ h2. XPlane2Blender 3.10 final
 # Clean up and streamline code wherever possible
 # announce official release of 3.10 final
 
-h2. XPlane2Blender 3.2
+h2. Blender2XPlane 3.2
 
 # Define workflow(s).
 # Define UI paradigms.
