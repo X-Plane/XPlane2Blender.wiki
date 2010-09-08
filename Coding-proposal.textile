@@ -1,0 +1,54 @@
+h2. Exporter
+
+der-On: The exporter might need some rework as it looks very rigid to me.
+In the following are some proposals for Classes and there relations from my point of view.
+
+The basic idea is to restructure the blender data into datastructures more native to the OBJ-Format.
+Those datastructures should become more flexible and extendable to adopt to changes in the OBJ-Format (e.g. new Commands).
+The restructured data can then be converted into an OBJ-File more easily and makes the exporting code more transparent as it more or less refers directly to the OBJ-Structure.
+
+h3. XPlaneObject
+
+This is the main class for one OBJ-File to be exported. We can have mutliple of these in one blender file as exporting of multiple OBJ-Files from one blend should be possible.
+
+h4. Properties
+
+* XPlaneHeader
+* XPlaneVertexTable
+* XPlaneIndexTable
+* XPlanePrimitives
+* XPlaneCommands
+* XPlaneStates
+
+h3. XPlanePrimitive
+
+This class holds relevant information about each primitive to export. In the export process we iterate through each of the primitives and create the tables from them.
+
+h4. Properties
+
+* vertexes (pointer to a range in the vertex table?)
+* vertex offset for global vertext table
+* name
+* material
+* animations
+* additional attributes / commands
+
+h3. XPlaneVertexTable
+
+This Class holds the acutall vertex data and the UV-Coordinates of each vertex.
+It will be converted to the OBJ Vertext table.
+
+h4. Properties
+
+* vertex (x,y,z)
+* uv (u,v)
+
+h3. XPlaneIndexTable
+
+This Class holds the index data. It will be converted to the OBJ Index table.
+
+h4. Properties
+
+none known yet
+
+h3. 
