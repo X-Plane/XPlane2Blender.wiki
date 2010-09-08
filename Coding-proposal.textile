@@ -14,8 +14,8 @@ This is the main class for one OBJ-File to be exported. We can have mutliple of 
 h4. Properties
 
 * XPlaneHeader
-* XPlaneVertexTable
-* XPlaneIndexTable
+* XPlaneVertexes
+* XPlaneIndexes
 * XPlanePrimitives
 * XPlaneCommands
 * XPlaneStates
@@ -33,7 +33,7 @@ h4. Properties
 * animations
 * additional attributes / commands
 
-h3. XPlaneVertexTable
+h3. XPlaneVertexes
 
 This Class holds the acutall vertex data and the UV-Coordinates of each vertex.
 It will be converted to the OBJ Vertext table.
@@ -43,7 +43,7 @@ h4. Properties
 * vertex (x,y,z)
 * uv (u,v)
 
-h3. XPlaneIndexTable
+h3. XPlaneIndexes
 
 This Class holds the index data. It will be converted to the OBJ Index table.
 
@@ -51,4 +51,18 @@ h4. Properties
 
 none known yet
 
-h3. 
+h3. XPlaneCommands
+
+This class will hold a multidimensional object containing all Commands that are composed from the individual primitives.
+The commands cover all state changes: Material-Attributes, LOD-Attributes, Animation-Attributes, all other Attributes
+
+When exporting the commands will be iterated and the corresponding output written to the OBJ-File. To minimize state changes XPlaneStates is there to control if a state change has to be written or not or if a state-reset is needed.
+
+h3. XPlaneStates
+
+This class holds the current active states in the OBJ and will decide if a state change needs to be written in the OBJ or not. It also knows what commands are needed to reset/end a state (e.g. when an animations ends).
+
+h4. Properties
+
+* currentStates (a list of currently active states)
+* states (a list of known commands and there reseters or even structure)
