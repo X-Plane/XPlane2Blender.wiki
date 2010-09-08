@@ -1,3 +1,78 @@
+h2. Workflow
+
+h3. Mesh Export
+
+Mesh Export should be accomplished by the regular way using the File->Export menu. However it is in question if we are always exporting a single OBJ-File or multiple depending on used textures or X-Plane specific settings in the blend-file.
+
+h3. Level of Detail (LOD)
+
+The old v3.10 was using the blender layers 1-3 for exporting various levels of detail. As users might spread their plane onto the blender layers to keep the file more organized this method should be reconsidered.
+
+No workflow proposals at the moment. Please add some.
+
+
+h3. Textures
+
+X-Planes OBJ-Format allows only one texture per OBJ, so this is the guideline we have to keep with. An OBJ also allows for one so called LIT-Texture which is used as a night texture and will be blended smoothly over the regular texture as night comes in. Since v9 the OBJ allows the usage of a normal-map texture who's alpha-channel will also control the shinness of the material. So we have a total of 3 textures to deal with per OBJ.
+
+h4. Workflow proposal A
+
+Textures will be recognized by the first material in the stack used in an object and it's first texture in the stack. The export will create on OBJ for each different texture recognized using the texture name (and object-name) as prefix or suffix in the filename.
+
+Pros:
+* 1 to 1 ratio of textures and OBJ-Files avoiding errors due to multiple textures as in v3.10.
+
+Cons:
+* Feature must be documented very clearly as it is not self-explanatory.
+* How will normal-maps and LIT-maps be handled?
+
+
+h4. Workflow proposal B
+
+One texture will be assigned to a group of objects parented to an Empty. The Empty will contain a custom property holding the name of the texture that will be used for export.
+
+Pros:
+* Feature is more or less self explanatory due to distinct input fields in the X-Plane panel of an object.
+
+Cons:
+* No visual feedback within Blender as the user has to assign the correct texture to each of the child objects manually to see how it will look in X-Plane.
+
+h4. Workflow proposal C
+
+As materials and textures can have custom properties too, we might add a "use as X-Plane material" Flag to a material which will declare that a certain material will be used for export. The X-Plane Material will be checked for a texture assigned to the color-channel and a texture assigned to the normal-channel to distinguish the Object texture and normal-map.
+
+Pros:
+* More self explanatory then proposal A.
+* User gets the feeling of control.
+* User can assign another material on top of the X-Plane material if he wants to. Usefull for example if he wants to add a high-res texture for nice rendering instead of the game texture.
+
+Cons:
+* Feature still needs some documentation, but not as much as proposal A.
+
+
+h3. Lights
+
+h4. Workflow proposal A
+
+A custom property defines if a light should be used for X-Plane. If so another property defines the dataref this light is bound to.
+
+Pros:
+* Very straight forward.
+
+Cons:
+* None know yet.
+
+
+h3. Cockpit
+
+In X-Plane the cockpit OBJ makes a difference to the other OBJs as it can use 2 different textures and even more important: Manipulators.
+The v3.10 requested the cockpit to reside in its very own blend-file, however the best way should be to create a way allowing the cockpit to be within any blend the user wants it to be, even in the same as the rest of the plane.
+
+No workflow proposals yet. Please add some.
+
+
+h2. Various Ideas
+
 * Take advantage of Blender 2.5's Python 3 support and its ability to assign attributes to objects via the "Custom Properties" feature.
 * Re-structure animations, manipulators, lighting groups, hidden parts, etc. to not necessarily depend on bone-parenting.
 * Devise a way to organize manipulators into 2 catgories: animated and non-animated.
