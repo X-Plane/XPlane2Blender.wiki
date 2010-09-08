@@ -17,5 +17,6 @@ h2. XPlane2Blender 3.2
 # Bring back animation support.
 # Bring back manipulator support.
 # Testing and bugfixing.
-# Add Additional features new in 3.2.
+# Add new features.
 # Testing and bugfixing.
+# Release
