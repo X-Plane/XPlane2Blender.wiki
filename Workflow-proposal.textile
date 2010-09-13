@@ -70,9 +70,9 @@ h3. Workflow proposal D
 
 Nils: Wonder if it wouldn't be possible to streamline the workflow by relying more on UV assignment and image names, like this:
 
-- Objects are named and exported based on the texture image to which the mesh is UV mapped to. E.g. mesh mapped to cool_aircraft.png exports to cool_aircraft.obj
-- If an image name ends with _cockpit (e.g. "cool_aircraft_cockpit.png"), cockpit rules should apply to the objects mapped to that image. 
-- _LIT and _NML textures are assumed to conform with the resulting object name, e.g. cool_aircraft_NML.png
+- Objects are named and exported based on the texture image to which the mesh is UV mapped to. E.g. mesh mapped to cool-aircraft.png exports to cool-aircraft.obj
+- If an image name ends with _cockpit (e.g. cool-aircraft_cockpit.png), cockpit rules should apply to the objects mapped to that image. 
+- _LIT and _NML textures are assumed to conform with the resulting object name, e.g. cool-aircraft_NML.png
 - If a mesh is mapped to more than one image or no image, display an error and select the erring objects.
 - The image name should be used, not the datablock name. Mesh mapped to different datablocks referencing the same .png image should export as one object.
 
