@@ -14,6 +14,8 @@ Check out the following wiki pages to get a brief overview of what will be and w
 * [[Feature proposal]]
 * [[Coding proposal]]
 
+
 For user-documentation check the following pages:
+
 * [[3.1x Documentation]]
 * [[3.2x Documentation]]
