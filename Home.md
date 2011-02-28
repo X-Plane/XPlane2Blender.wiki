@@ -19,3 +19,6 @@ For user-documentation check the following pages:
 
 * [[3.1x Documentation]]
 * [[3.2x Documentation]]
+
+
+For source code documentation check the following link: [[http://atrium.anzui.de/xplane2blender-api-docs/index.html]]
