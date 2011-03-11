@@ -19,6 +19,7 @@ For user-documentation check the following pages:
 
 * [[3.1x Documentation]]
 * [[3.2x Documentation]]
+* [Introductional video on Vimeo](http://www.vimeo.com/17704755)
 
 
 For source code documentation check the following link: [[http://atrium.anzui.de/xplane2blender-api-docs/index.html]]
