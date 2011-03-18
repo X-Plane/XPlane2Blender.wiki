@@ -23,4 +23,4 @@ For user-documentation check the following pages:
 * [2nd Video about changes and new Features](http://vimeo.com/20919199)
 
 
-For source code documentation check the following link: [[http://atrium.anzui.de/xplane2blender-api-docs/index.html]]
+For source code documentation check the following link: [[http://www.anzui.de/xplane/xplane2blender-api-docs/index.html]]
