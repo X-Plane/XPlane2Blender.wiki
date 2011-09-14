@@ -127,3 +127,5 @@ My workflow would look like this:
 -Working on the "XXXX_cockpit.blend" file will mean, storing the exterior of the plane in another layer, either as a linked database, or as a separately imported one.  This should be fine, as normally the only time you really need to co-ordinate between objects like that is at exactly the geometric points at which the cockpit object meets the other objects bordering it.
 
 Nils: I see a problem in the above described workflow in that it assumes that the cockpit will require only one object that's isolated from the aircraft exterior. It is true of course that only the xxx_cockpit.obj can be interacted with, but visually, a detailed cockpit will require several obj's and textures (5-6 of them in some projects I'm involved in). Because of this, if would be extremely valuable if the cockpit.obj could be exported (on texture basis) from a single .blend that's holding the rest of the aircraft.
+
+**Please consider a ["donation":http://pledgie.com/campaigns/13647] to support further development of this addon.**
