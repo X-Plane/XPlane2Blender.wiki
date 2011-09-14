@@ -76,3 +76,6 @@ h4. Properties
 
 * currentStates (a list of currently active states)
 * states (a list of known commands and there reseters or even structure)
+
+
+**Please consider a ["donation":http://pledgie.com/campaigns/13647] to support further development of this addon.**
