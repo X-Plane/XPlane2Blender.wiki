@@ -25,4 +25,4 @@ h2. Blender2XPlane 3.2
 # Release
 
 
-**Please consider a [donation](http://pledgie.com/campaigns/13647) to support further development of this addon.**
+**Please consider a ["donation":http://pledgie.com/campaigns/13647] to support further development of this addon.**
