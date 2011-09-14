@@ -8,3 +8,6 @@ h2. Various Ideas
 * Work on an overhauled Blender workflow, which allows the entire plane to be worked on simultaneously within one .blend file, but different plane parts can be re-directed to different .obj output files with the export script, depending on what texture is being used to cover what mesh. (E.g. a Blender file can contain the meshes for "Fuselage.obj", "Wings.obj", "Interior.obj", "MiscParts.obj".  As long as these meshes are textured with the corresponding png files, like "Fuselage.png", "Wings.png", "Interior.png" and "MiscParts.png", the export script will produce these 4 output .obj files for the parts it finds in layer 1 (and 2&3 for LOD geometry).
 * Work on more verbose error messages, to help pinpoint problems with the export, manipulation, animation, etc.
 * Automatic parsing of DataRefs.txt file instead of hard coding datarefs into the script.
+
+
+**Please consider a ["donation":http://pledgie.com/campaigns/13647] to support further development of this addon.**
