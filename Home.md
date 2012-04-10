@@ -26,4 +26,8 @@ For user-documentation check the following pages:
 For source code documentation check the following link: [[http://www.anzui.de/xplane/xplane2blender-api-docs/index.html]]
 
 
-**Please consider a [donation](http://pledgie.com/campaigns/13647) to support further development of this addon.**
+## Donations
+
+If you like this tool and want to say thank you to the developer you can [donate easily with paypal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=3PQKKXSNF9ALW).
+
+Thank you very much!
