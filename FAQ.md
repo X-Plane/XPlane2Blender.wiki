@@ -9,3 +9,7 @@ You can override the _weight_ of each object, material or bone. The _heavier_ it
 ## How do I add cockpit regions?
 
 Simply said, don't do that. It is deprecated.
+
+## XPlane2Blender does not support feature X from the OBJ-file format specification and I need to write my _hacks_ into the OBJ-file after every export.
+
+You can attach any attribute to any object (including lights and bones and also materials) within Blender under X-Plane > Custom Attributes. This will save you from writing those into the exported obj file every time.
