@@ -21,3 +21,7 @@ You have to choose your textures from within the X-Plane layer settings under Sc
 ## I have an aileron/rudder/... that need's to be rotated along an arbitary axis. How can I do that?
 
 Create an armature with a single bone, then edit the bones position to match the axis. Then parent the object to the bone (not the armature), animate the bone in pose mode and do not forgett to give it a dataref and your object will be rotated along the bones axis.
+
+## How can I quickly see if my animation exported correctly?
+
+Planemaker shows all animations, no matter if the dataref exists or not. This is a good way of testing if an animation looks right or got exported at all. However choosing the correct dataref is another thing.
