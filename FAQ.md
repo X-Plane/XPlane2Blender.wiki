@@ -13,3 +13,7 @@ Simply said, don't do that. It is deprecated.
 ## XPlane2Blender does not support feature X from the OBJ-file format specification and I need to write my _hacks_ into the OBJ-file after every export.
 
 You can attach any attribute to any object (including lights and bones and also materials) within Blender under X-Plane > Custom Attributes. This will save you from writing those into the exported obj file every time.
+
+## I've assigned a texture to my materials but I can't see it in Plane-Maker or X-Plane.
+
+You have to choose your textures from within the X-Plane layer settings under Scene > XPlane. Textures assigned to materials are not taken into account. Also be sure to UV-unwrap your objects. Generated UV-coordinates are not exported.
