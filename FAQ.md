@@ -17,3 +17,7 @@ You can attach any attribute to any object (including lights and bones and also 
 ## I've assigned a texture to my materials but I can't see it in Plane-Maker or X-Plane.
 
 You have to choose your textures from within the X-Plane layer settings under Scene > XPlane. Textures assigned to materials are not taken into account. Also be sure to UV-unwrap your objects. Generated UV-coordinates are not exported.
+
+## I have an aerilon/rudder/... that need's to be rotated along an arbitary axis. How can I do that?
+
+Create an armature with a single bone, then edit the bones position to match the axis. Then parent the object to the bone (not the armature), animate the bone in pose mode and do not forgett to give it a dataref and your object will be rotated along the bones axis.
