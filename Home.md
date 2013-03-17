@@ -1,21 +1,12 @@
-Welcome to the XPlane2Blender wiki!
+## Welcome to the XPlane2Blender wiki!
 
 XPlane2Blender is a script for the 3D-Graphics suite Blender (www.blender3d.org) which allows importing and exporting objects and planes for the Flight Simulator X-Plane (www.x-plane.com) from within Blender. 
 
-The original script (up to version 3.10) was created by Marginal from the x-plane.org forums some time ago and is only compatible with Blender 2.49.
-This is a complete rewrite compatible to Blender 2.5+.
+The original script was created by Marginal from the x-plane.org forums some time ago, but then left orphan for a long time. Unfortunately no one has been able to contact Marginal about this. Since 2009 there is development again implied by Zac De'Cou and Kieran from the x-plane.org forums and some improvements have been made. Now development came to a stop again and so danklaue and der_On from the x-plane.org forums decided to continue on the script and make the Version 3.10 of the script (which is compatible with Blender 2.49b) final and then porting the script to Blender 2.5 which is  out for a couple of months now and rapidly developing and definitely the way to go.
 
-For user-documentation check the following pages:
+The port to Blender 2.5 includes a refacture in terms of workflow and internal data-structures to make the script more usable and flexible to adopt faster to future versions of X-Plane.
 
-* [[3.1x Documentation]]
-* [[3.2x Documentation]]
+## Documentation
 
-
-Source code documentation is implemented in the source itself under "api-docs".
-
-
-## Donations
-
-If you like this tool and want to say thank you to the developer you can [donate easily with paypal](https://www.paypal.com/cgi-bin/webscr?cmd=_s-xclick&hosted_button_id=3PQKKXSNF9ALW).
-
-Thank you very much!
+- [3.1x-Documentation](3.1x-Documentation)
+- [3.2x-Documentation](3.2x-Documentation)
