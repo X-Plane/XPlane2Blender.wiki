@@ -1,6 +1,6 @@
 ## In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".
 
-Be sure to uncheck "Relative Paths" when choosing the texture file. XPlane2Blender is currently only capable to resolve **absolute** file paths.
+This is an issue with older versions of XPlane2Blender. Be sure to uncheck "Relative Paths" when choosing the texture file. XPlane2Blender was only capable to resolve **absolute** file paths back then.
 
 ## I have a mesh that is transparent (glass). To correctly display it, it must be drawn at last. That means it needs to be written last in the OBJ file.
 
