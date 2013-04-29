@@ -25,3 +25,7 @@ Create an armature with a single bone, then edit the bones position to match the
 ## How can I quickly see if my animation exported correctly?
 
 Planemaker shows all animations, no matter if the dataref exists or not. This is a good way of testing if an animation looks right or got exported at all. However choosing the correct dataref is another thing.
+
+## I've opened files created with an older version of XPlane2Blender and now (all) manipulators have the wrong type.
+
+This happened because in older versions there has been the "toggle" manipulator type twice in the list of manipulator types. I've created [a small script](https://gist.github.com/der-On/5480130) that should fix these wrong manipulator types for your file. Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
