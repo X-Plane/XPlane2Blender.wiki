@@ -1,4 +1,4 @@
-If you feel like this is a good thing and want to support the developer buy me a beer using a donation.
+If you think this is a good thing and want to support the developer buy me a beer using a donation.
 
 <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
 <input type="hidden" name="cmd" value="_s-xclick">
