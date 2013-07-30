@@ -16,3 +16,6 @@ If you encounter a bug within XPlane2Blender please follow these steps to make i
 7. Wait and hope. We will look into it and fix it asap.
 
 Please only send me private messages/email to send me the buggy files. Do not send me your bug report in a PM or email. Making the bugs/problems and their solutions public will help all other users of XPlane2Blender with the same problem.
+
+
+If you think this is a good thing [buy me a beer](./Donations).
