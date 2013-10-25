@@ -1,32 +1,32 @@
-## In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".
+### In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".
 
 This is an issue with older versions of XPlane2Blender. Be sure to uncheck "Relative Paths" when choosing the texture file. XPlane2Blender was only capable to resolve **absolute** file paths back then.
 
-## I have a mesh that is transparent (glass). To correctly display it, it must be drawn at last. That means it needs to be written last in the OBJ file.
+### I have a mesh that is transparent (glass). To correctly display it, it must be drawn at last. That means it needs to be written last in the OBJ file.
 
 You can override the _weight_ of each object, material or bone. The _heavier_ it is, the farer to the end of the OBJ-file it drops. Glass objects however should be within theire own OBJ-file and marked as "glass" in Plane-Maker.
 
-## How do I add cockpit regions?
+### How do I add cockpit regions?
 
 Simply said, don't do that. It is deprecated.
 
-## XPlane2Blender does not support feature X from the OBJ-file format specification and I need to write my _hacks_ into the OBJ-file after every export.
+### XPlane2Blender does not support feature X from the OBJ-file format specification and I need to write my _hacks_ into the OBJ-file after every export.
 
 You can attach any attribute to any object (including lights and bones and also materials) within Blender under X-Plane > Custom Attributes. This will save you from writing those into the exported obj file every time.
 
-## I've assigned a texture to my materials but I can't see it in Plane-Maker or X-Plane.
+### I've assigned a texture to my materials but I can't see it in Plane-Maker or X-Plane.
 
 You have to choose your textures from within the X-Plane layer settings under Scene > XPlane. Textures assigned to materials are not taken into account. Also be sure to UV-unwrap your objects. Generated UV-coordinates are not exported.
 
-## I have an aileron/rudder/... that need's to be rotated along an arbitary axis. How can I do that?
+### I have an aileron/rudder/... that need's to be rotated along an arbitary axis. How can I do that?
 
 Create an armature with a single bone, then edit the bones position to match the axis. Then parent the object to the bone (not the armature), animate the bone in pose mode and do not forgett to give it a dataref and your object will be rotated along the bones axis.
 
-## How can I quickly see if my animation exported correctly?
+### How can I quickly see if my animation exported correctly?
 
 Planemaker shows all animations, no matter if the dataref exists or not. This is a good way of testing if an animation looks right or got exported at all. However choosing the correct dataref is another thing.
 
-## I've opened files created with an older version of XPlane2Blender and now (all) manipulators have the wrong type.
+### I've opened files created with an older version of XPlane2Blender and now (all) manipulators have the wrong type.
 
 This happened because in older versions there has been the "toggle" manipulator type twice in the list of manipulator types. I've created [a small script](https://gist.github.com/der-On/5480130) that should fix these wrong manipulator types for your file. Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
 
