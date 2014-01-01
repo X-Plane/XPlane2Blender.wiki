@@ -1,15 +1,17 @@
 ## Install Blender
 
-1. Goto http://www.blender.org/download/get-blender/ and download the appropriate blender for your system.
+1. [Download Blender](http://www.blender.org/download) for your system.
 2. Install Blender
 3. (Optional) Download and Install [Python 3.x](http://python.org/download/). On some Systems Blender comes with a bundled Python and thus Python does not need to be installed one your system. You can see this in the system console when Blender starts. If Python is bundled it will write something like "Found bundled Python ...".
 
 ## Setup blenders external scripts directory
 
-1. Somewhere on your harddrive create a _blender_scripts_ directory. Within that directory create an "addons" folder.
-2. Open Blender and open up the File-Preferences Dialog by going to _File > User Preferences > File_. 
-3. Now hit the button next to the _Scripts_ input field and locate the _blender_scripts_ directory. 
-4. Now hit _Save as Default_ in the same Window to save the configuration. 
+1. Somewhere on your harddrive create a **_blender_scripts_** directory. Within that directory create an **"addons"** folder.
+2. Open Blender and open up the File-Preferences Dialog by going to _File > User Preferences_.
+    [[.images/docs-3.2x-installation_1.png]]
+3. Select the _File_ tab and hit the button next to the _Scripts_ input field and locate the _blender_scripts_ directory and hit _Save User Settings_.
+    [[.images/docs-3.2x-installation_1_1.png]]
+4. Close blender.
 
 Blender will now look for additional addons/scripts within your _blender_scripts_ directory.
 
