@@ -1,6 +1,6 @@
 ## Chapters
 
-1. [Installation](./docs-3.2x-Installation.md)
+1. [Installation](./docs-3.2x-Installation)
 2. [Export of OBJ files](./docs-3.2x-Export-OBJ-files)
 3. [Materials and Textures](./docs-3.2x-Materials-and-Textures)
 4. [Animations](./docs-3.2x-Animations)
