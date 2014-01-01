@@ -8,7 +8,7 @@
 
 1. Somewhere on your harddrive create a **_blender_scripts_** directory. Within that directory create an **"addons"** folder.
 2. Open Blender and open up the File-Preferences Dialog by going to _File > User Preferences_.
-    [[./images/docs-3.2x-installation_1.png]]
+    [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-installation_1.png]]
 3. Select the _File_ tab and hit the button next to the _Scripts_ input field and locate the _blender_scripts_ directory and hit _Save User Settings_.
     [[./images/docs-3.2x-installation_1_1.png]]
 4. Close blender.
