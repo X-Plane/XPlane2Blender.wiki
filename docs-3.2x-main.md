@@ -1,4 +1,4 @@
-# Docs 3.2x
+<!-- --- title: Docs 3.2x -->
 
 ## Chapters
 
