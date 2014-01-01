@@ -50,5 +50,6 @@ Example: a red diffuse color of R = 1.0, G = 0.0, B = 0.0 with an intensity of 0
 
 This behaviour is however usefull to create colored variations of objects using the same texture.
 
+Also check that the "Emit" value under "Shading" is set to 0.0 to not make the object "glow" in X-Plane.
 
 If you think this is a good thing [buy me a beer](./Donations).
