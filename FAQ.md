@@ -1,4 +1,4 @@
-(In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".)[#in-my-x-plane-layer-ive-pointed-to-the-right-texture-but-the-exported-object-contains-a-wrong-texture-path-like-texturepng]
+[In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".](#in-my-x-plane-layer-ive-pointed-to-the-right-texture-but-the-exported-object-contains-a-wrong-texture-path-like-texturepng)
 
 ### In my X-Plane layer I've pointed to the right texture, but the exported object contains a wrong texture path like "/././././...texture.png".
 
