@@ -1,5 +1,5 @@
 ## Please learn Blender first
-If you read up to this point and never used Blender 2.6x before, please first [learn some on Blender basics](http://www.blender.org/education-help/).
+If you read up to this point and never used Blender 2.6x before, please first [learn some on Blender basics](http://www.blender.org/support/).
 
 ## Recommendation: Understand the OBJ file format
 I also recommend you to [learn the concept of OBJ files](http://developer.x-plane.com/?article=obj8-file-format-specification). They are simple text files, you can investigate in any text-editor. Understanding the file format will help you in debugging your OBJ-Files and understanding XPlane2Blender better.
