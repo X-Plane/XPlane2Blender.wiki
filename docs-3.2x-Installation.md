@@ -13,7 +13,7 @@
     [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-installation_1_1.png]]
 4. Close blender.
 
-Blender will now look for additional addons/scripts within your _blender_scripts_ directory.
+Blender will now look for additional addons/scripts within your _blender-scripts_ directory.
 
 ## Install XPlane2Blender
 
