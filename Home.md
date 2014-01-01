@@ -8,8 +8,8 @@ The port to Blender 2.5 includes a refacture in terms of workflow and internal d
 
 ## Documentation
 
-- [3.1x-Documentation](./wiki/3.1x-Documentation)
-- [3.2x-Documentation](./wiki/3.2x-Documentation)
+- [3.1x-Documentation](./wiki/docs/3.1x/main)
+- [3.2x-Documentation](./wiki/docs/3.2/main)
 
 ## Donations
 

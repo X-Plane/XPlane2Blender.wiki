@@ -1,12 +1,12 @@
 ## Chapters
 
-1. [Installation](3.2x-documentation---Installation)
-2. [Export of OBJ files](3.2x-Documentation---Export-OBJ-files)
-3. [Materials and Textures](3.2x-Documentation---Materials-and-Textures)
-4. [Animations](3.2x-Documentation---Animations)
-5. [Conditions](3.2x-Documentation-Conditions)
-6. [FAQ](FAQ)
-7. [Reporting Bugs](I-think-I've-found-a-bug)
+1. [Installation](./Installation)
+2. [Export of OBJ files](./Export-OBJ-files)
+3. [Materials and Textures](./Materials-and-Textures)
+4. [Animations](./Animations)
+5. [Conditions](./Conditions)
+6. [FAQ](./FAQ)
+7. [Reporting Bugs](./../../I-think-I've-found-a-bug)
 
 ## Videos
 
@@ -18,4 +18,4 @@ The videos are actually very outdated and are not recommended anymore.
 
 ## Donations
 
-If you think this is a good thing [buy me a beer](./Donations).
+If you think this is a good thing [buy me a beer](./../../Donations).
