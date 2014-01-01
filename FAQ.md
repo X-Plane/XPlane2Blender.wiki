@@ -30,5 +30,14 @@ Planemaker shows all animations, no matter if the dataref exists or not. This is
 
 This happened because in older versions there has been the "toggle" manipulator type twice in the list of manipulator types. I've created [a small script](https://gist.github.com/der-On/5480130) that should fix these wrong manipulator types for your file. Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
 
+### My objects look very dark when brought into X-Plane.
+
+In the Material tab, set the diffuse intensity of the material to 1.0 and the diffuse color to a full white.
+For X-Plane the diffuse color will be multiplied with the intesity and the resulting diffuse color will be multiplied with the texture color. 
+
+Example: a red diffuse color of R = 1.0, G = 0.0, B = 0.0 with an intensity of 0.8 will result in a X-Plane material color of R = 0.8, G = 0.0 and B = 0.0. A fully white pixel in the texture will then appear in exactly this color.
+
+This behaviour is however usefull to create colored variations of objects using the same texture.
+
 
 If you think this is a good thing [buy me a beer](./Donations).
