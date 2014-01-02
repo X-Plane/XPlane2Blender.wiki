@@ -72,7 +72,7 @@ In the _View Properties_ (hit N while hovering over the viewport) under _Mesh Di
 
 If the lines are to short increase the _Size_ next to this button.
 
-The other option is to make face of an object "double-sided".
+The other option is to make all faces of an object "double-sided".
 This can be done in the mesh tab in the properties window.
 
 [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_8.png]]
@@ -95,6 +95,7 @@ You can use that to also export the cockpit OBJ together with all other OBJs by 
 
 [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_9.png]]
 
+<hr/>
 
 ## Optimize/Debug
 
