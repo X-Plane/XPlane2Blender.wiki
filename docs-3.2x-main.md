@@ -8,7 +8,7 @@
 6. [FAQ](./docs-3.2x-FAQ)
 7. [Reporting Bugs](./I-think-I've-found-a-bug)
 
-## Videos
+## Videos (very outdated)
 
 The videos are actually very outdated and are not recommended anymore.
 
