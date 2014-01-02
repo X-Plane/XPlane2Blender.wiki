@@ -7,18 +7,53 @@ I also recommend you to [learn the concept of OBJ files](http://developer.x-plan
 ## Steps to export an OBJ file
 XPlane2Blender 3.2 uses Blenders layers for export of OBJ-files. Each layer represents one OBJ file. This way you can easily export multiple OBJ files at once and organize your OBJ files.
 
+### 1. Activate X-Plane Layers
+
 However to make the export work we need to initiate the Blender layers to make them work as OBJ-files.
 For this go to the _Scene_ Tab in the _Properties_ window.
 Now scroll down until you see a _XPlane_ panel. Open it up, if it is not already. Hit the button _Add X-Plane layers_.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_1.png]]
+
+
+### 2. Configure a X-Plane layer
+
 Now you have one subpanel for each Blender layer. Open up the first one labeled _Layer 1_.
 
 If not enabled, check _Export_ to make the layer exportable.
 Within the _Name_ field type in the name of the OBJ file this layer should create, without the .obj extension.
 You can enter a relative path here.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_2.png]]
+
 In the _Textures_ group you can select the texture files the OBJ should use. One OBJ file can only use one texture file. When selecting the texture file, be sure to uncheck _Relative paths_ in the file browser, otherwhise XPlane2Blender will not be able to correctly locate the texture file.
-If the OBJ file is the cockpit Object, check _Cockpit_.
-(Advanced) If the OBJ will have levels of detail select how many in the _Levels of detail_ dropdown.
-(Advanced) You can add additional OBJ-Header Properties by hitting the _Add Property_ button.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_3.png]]
+
+If the OBJ file is the **cockpit Object**, check _Cockpit_.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_4.png]]
+
+### 3. Advanced X-Plane layer configuration
+
+If the OBJ will be attached to the aircraft as a slung load you can set it's weight in pounds using the _Slung load weight_ slider.
+
+If the OBJ will have levels of detail select how many in the _Levels of detail_ dropdown.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_5.png]]
+
+Each level of detail (= **LOD**) has a near and far clipping distance. The LOD will only be visible within these distances.
+When dealing with multiple LODs be sure to set the Near clipping distance of the higher LOD to the Far distance of the preceding LOD as shown in the next image.
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_6.png]]
+
+This will make your LODs compatible with X-Plane 9, as only X-Plane 10 allows for overlapping LODs.
+
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_6.png]]
+
+
+You can add additional OBJ-Header Properties by hitting the _Add Property_ button.
 
 ### Check your Materials
 Before anything on that layer will export you need to check if the objects within that layer all have materials assigned to them. XPlane2Blender will not export Objects without a Material.
