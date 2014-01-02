@@ -11,9 +11,14 @@ Xplane2blender can only export the following material properties to Xplane:
 - specular intensity (specular size will always be 128)
 - Emit value
 
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_1.png]]
+
+
 ### X-plane related material properties
 
 You have additional material properties under the Xplane panel in each material:
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_2.png]]
 
 - **draw**: when disabled the surface will be invisible in xplane, but it will still be physically there. Use this for low poly proxy manipulator handles for example. Using high poly objects for manipulators is not recommended, as it's pretty expensive.
 - **override specularity**: when enabled you can set specularity values above 1.0 with the shiny ratio to simulate very glossy surfaces.
@@ -28,42 +33,53 @@ You have additional material properties under the Xplane panel in each material:
 
 ## Textures
 
-**The textures you assign to a material will not be used for export.** This has a very simple reason: As X-Plane's OBJ files only support the use of one texture for each OBJ file and XPlane2Blender exports one layer as a single OBJ file, we define the texture to be used for an OBJ file in the X-Plane scene settings for the individual layers.
+**The textures you assign to a material will not be used for export.**
+
+This has a very simple reason:
+
+As X-Plane's OBJ files only support the use of **one texture per OBJ file** and XPlane2Blender exports **one layer as a single OBJ file**,
+we define the texture to be used for an OBJ file in the X-Plane scene settings for the individual layers.
 
 ### Setting texture(s) for a layer
 
-1. Goto the scene tab and look down to the XPlane panel
-2. If not yet done, hit "Add X-Plane layers"
-3. Open/Expand the layer you want to assign a texture to
-4. Within the layer settings in the Textures group you can now select the texture files the OBJ should use. When selecting the texture file, be sure to uncheck Relative paths in the file browser, otherwhise XPlane2Blender will not be able to correctly locate the texture file.
-5. The "Default" texture is the day texture, the "Night" texture will be used as the lit/night texture and emits light depending on the texture brightness, the "Normal/Specular" texture will be used for tangent space normal maps where the alpha channel defines the specular intensity.
+[See the previous chapter for how to assign a texture to a X-Plane layer.](./docs-3.2x-Export-OBJ-files#2-configure-a-x-plane-layer)
 
-The texture(s) will only be visible on objects that are UV unwrapped. To learn how to UV unwrap in Blender read the following pages: http://wiki.blender.org/index.php/Doc:2.6/Manual/Textures/Mapping/UV
+The texture(s) will only be visible on objects that are UV unwrapped.
+To learn how to UV unwrap in Blender read the following pages: http://wiki.blender.org/index.php/Doc:2.6/Manual/Textures/Mapping/UV
 
 ### Getting a live preview for the in-game textures
 
 To get a direct feedback of how a texture will look like in X-Plane within the Blender viewport you can do the following:
 
 1. In the viewport open the Properties shelf by hitting "N"
-2. Scroll to the panel labeled **Display**
-3. Find the **Shading** setting and set it to **GLSL**. This will display the textured view mode of the viewport with advanced OpenGL shading called GLSL, which is very close to the shading within X-Plane with "per pixel lighting" turned on.
-4. Set the viewport shading to **textured** by hitting ALT+Z
-5. Now you need to assign the correct textures to all materials you want to preview
+2. Scroll to the panel labeled **Shading**
+3. Set the value of the dropdown to **GLSL**. This will display the textured view mode of the viewport with advanced OpenGL shading called GLSL, which is very close to the shading within X-Plane with "per pixel lighting" turned on.
+4. Enable "Backface Culling" to hide faces facing backwards as X-Plane does.
+5. Set the viewport shading to **Texture** by hitting ALT+Z
+6. Now you need to assign the correct textures to all materials you want to preview
+
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_3.png]]
 
 #### Texture preview for the default texture / day texture
 1. Add a texture of type "Image or Movie" to the material you want to preview in the viewport
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_4.png]]
 2. Select the texture file you've set as the Default / Day texture as the image
 3. Under **Mapping** select **UV** as Coordinates and keep Projection at "Flat".
 4. Under **influence** check **Color** and set it's value to 1.0
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_5.png]]
 5. Leave the **color space** at **sRGB** as this fits for most cases and will prevent color shift in the viewport
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_6.png]]
 
-#### Texture preview for the normal texture
+#### Texture preview for the normal/specular texture
 1. Add a texture of type "Image or Movie" to the material you want to preview in the viewport
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_7.png]]
 2. Select the texture file you've set as the normal / specular texture as the image
 3. Under **Mapping** select **UV** as Coordinates and keep Projection at "Flat".
-4. Under **Image Sampling** uncheck **Alpha: Use** and check **Normal Map** and as normal map type select **Tangent**
 4. Under **influence** uncheck **Color** and check **Normal** and set it's value to 1.0
-5. Leave the **color space** at **sRGB** as this fits for most cases and will prevent color shift in the viewport
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_9.png]]
+5. Under **Image Sampling** uncheck **Alpha: Use** and check **Normal Map** and as normal map type select **Tangent**
+6. Leave the **color space** at **sRGB** as this fits for most cases and will prevent color shift in the viewport
+        [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_8.png]]
 
 #### Texture preview for the specular texture
 In X-Plane the normal textures alpha channel is used as the specular texture defining the specular intensity. In Blender we cannot use the Alpha channel like that and thus have to extract the alpha channel from the normal / specular texture as a grayscale image. You can do this using your Image-Editor or also using Blenders compositor nodes. However I guess you will probably already have a grayscale specularity image and actually need to manually set it as alpha channel for the normal map.

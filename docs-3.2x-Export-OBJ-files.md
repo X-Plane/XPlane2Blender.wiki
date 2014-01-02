@@ -30,6 +30,10 @@ In the _Textures_ group you can select the texture files the OBJ should use. One
 
 [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_3.png]]
 
+- The "Default" texture is the day texture,
+- the "Night" texture will be used as the lit/night texture and emits light depending on the texture brightness,
+- the "Normal/Specular" texture will be used for tangent space normal maps where the alpha channel defines the specular intensity.
+
 If the OBJ file is the **cockpit Object**, check _Cockpit_.
 
 [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_4.png]]
