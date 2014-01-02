@@ -101,9 +101,18 @@ You can use that to also export the cockpit OBJ together with all other OBJs by 
 
 In the properties window under the _Scene_ tab in the _XPlane_ panel you can find two options you can enable: Optimize and Debug.
 
-_Optimize_ will reduce the size of your OBJ files by removing duplicate vertices, however this can take up to several minutes depending on the total number of vertices your objects have.
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-export-obj-files_10.png]]
 
-When enabling _Debug_ it will write debuging information right into the OBJ file and print out a lot of additional information in the console. You can then also enable _Profiling_ wich will create time log about the export process (how long what took). This is actually more a developement feature than a end-user feature. Enabling _Log_ will create a log file containing all debuging information within the directory of the .blend file. Enable this if you have trouble exporting or things like animations do not show up in the simulator.
+**_Optimize_** will reduce the size of your OBJ files by removing duplicate vertices, however this can take up to several minutes depending on the total number of vertices your objects have.
+
+When enabling **_Debug_** it will write debugging information like Material and Object names right into the OBJ file and print out a lot of additional information in the console.
+
+You can then also enable **_Profiling_** which will create a time log about the export process (how long what took).
+This is actually more a feature used in development of XPlane2Blender.
+Enabling **_Log_** will create a log file containing all debugging information within the directory of the .blend file.
+Enable this if you have trouble exporting, or things like animations do not show up in the simulator.
+
+Also send these log files together with your bug reports.
 
 
 If you think this is a good thing [buy me a beer](./Donations).
