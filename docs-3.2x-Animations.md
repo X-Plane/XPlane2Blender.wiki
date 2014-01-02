@@ -30,9 +30,16 @@ If the object is not yet animated, animate it. You can animate the object in any
 
 ## Bone animation
 
-Animating bones is working almost the same as animating objects. The only difference is that you have to switch to the **Bone-Properties** while in **Pose-Mode** and there you can add datarefs to the Bone.
+Animating bones is working almost the same as animating objects.
+The only difference is that you have to switch to the **Bone-Properties** while in **Pose-Mode** and there you can add datarefs to the Bone.
 
-If you add Datarefs in the Object-Properties you will actually be animating the **Armature** Object which holds the bones.
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-animations_5.png]]
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-animations_6.png]]
+
+**Note:** The key-framed dataref value does not get colored yellow or green as with object-datarefs.
+This is due to a long lasting Blender bug.
+
+**Attention:** If you add Datarefs in the Object-Properties you will actually be animating the **Armature** Object which holds the bones.
 
 ## Gotchas
 
