@@ -65,7 +65,7 @@ To get a direct feedback of how a texture will look like in X-Plane within the B
         [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_4.png]]
 2. Select the texture file you've set as the Default / Day texture as the image
 3. Under **Mapping** select **UV** as Coordinates and keep Projection at "Flat".
-4. Under **influence** check **Color** and set it's value to 1.0
+4. Under **influence** check **Color** and set it's value to 1.0<br/>
         [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_5.png]]
 5. Leave the **color space** at **sRGB** as this fits for most cases and will prevent color shift in the viewport
         [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_6.png]]
@@ -75,7 +75,7 @@ To get a direct feedback of how a texture will look like in X-Plane within the B
         [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_7.png]]
 2. Select the texture file you've set as the normal / specular texture as the image
 3. Under **Mapping** select **UV** as Coordinates and keep Projection at "Flat".
-4. Under **influence** uncheck **Color** and check **Normal** and set it's value to 1.0
+4. Under **influence** uncheck **Color** and check **Normal** and set it's value to 1.0<br/>
         [[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-materials-and-textures_9.png]]
 5. Under **Image Sampling** uncheck **Alpha: Use** and check **Normal Map** and as normal map type select **Tangent**
 6. Leave the **color space** at **sRGB** as this fits for most cases and will prevent color shift in the viewport
