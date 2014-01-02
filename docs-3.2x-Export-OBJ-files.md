@@ -109,6 +109,7 @@ When enabling **_Debug_** it will write debugging information like Material and 
 
 You can then also enable **_Profiling_** which will create a time log about the export process (how long what took).
 This is actually more a feature used in development of XPlane2Blender.
+
 Enabling **_Log_** will create a log file containing all debugging information within the directory of the .blend file.
 Enable this if you have trouble exporting, or things like animations do not show up in the simulator.
 
