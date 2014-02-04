@@ -14,8 +14,8 @@ The script is now actively maintained by der_On and already X-Plane 10 compatibl
 
 ## Documentation
 
-- [3.1x-Documentation](./wiki/docs-3.1x-main) (Original script for Blender 2.49 by Marginal)
-- [3.2x-Documentation](./wiki/docs-3.2x-main) (Current script for Blender 2.6x)
+- [3.1x-Documentation](./docs-3.1x-main) (Original script for Blender 2.49 by Marginal)
+- [3.2x-Documentation](./docs-3.2x-main) (Current script for Blender 2.6x)
 
 ## Donations
 
