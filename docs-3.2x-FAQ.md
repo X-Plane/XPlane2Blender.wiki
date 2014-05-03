@@ -41,7 +41,7 @@ Planemaker shows all animations, no matter if the dataref exists or not. This is
 
 If you created your files with the version 3.20.6 [use this script](https://gist.github.com/der-On/739ab883a24ae9cc2c3e) to fix your manipulators.
 
-If you've created your files with the a version older then 3.20.6 (use this script](https://gist.github.com/der-On/5480130) to fix your manipulators.
+If you've created your files with a version older then 3.20.6 (use this script](https://gist.github.com/der-On/5480130) to fix your manipulators.
 
 Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
 
