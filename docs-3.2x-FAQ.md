@@ -39,7 +39,11 @@ Planemaker shows all animations, no matter if the dataref exists or not. This is
 
 ### I've opened files created with an older version of XPlane2Blender and now (all) manipulators have the wrong type.
 
-This happened because in older versions there has been the "toggle" manipulator type twice in the list of manipulator types. I've created [a small script](https://gist.github.com/der-On/5480130) that should fix these wrong manipulator types for your file. Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
+If you created your files with the version 3.20.6 [use this script](https://gist.github.com/der-On/739ab883a24ae9cc2c3e) to fix your manipulators.
+
+If you've created your files with the a version older then 3.20.6 (use this script](https://gist.github.com/der-On/5480130) to fix your manipulators.
+
+Usage: select the objects with the wrong manipulator type and then run the script within blender's text-editor.
 
 ### My objects look very dark when brought into X-Plane.
 
