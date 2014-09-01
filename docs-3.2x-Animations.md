@@ -30,6 +30,9 @@ If the object is not yet animated, animate it. You can animate the object in any
 
 ## Bone animation
 
+**Important:** Before parenting the Bone to the Object you want to animate, make sure you applied ***Rotation & Scale*** both to the Object and the Armature (in Object mode)!
+[[https://raw.github.com/wiki/der-On/XPlane2Blender/images/docs-3.2x-animations_4_5.png]]<br/>
+
 Animating bones is working almost the same as animating objects.
 The only difference is that you have to switch to the **Bone-Properties** while in **Pose-Mode** and there you can add datarefs to the Bone.
 
@@ -53,6 +56,8 @@ Animation export can become wacky in some special cases:
 3. Nested animations only work if every object in the nesting chain is animated as described in "Object animations".
 4. Smooth animations in Blender appear clunky or robotic in X-Plane.    
    Blender by default uses Bezier-Curves to interpolate animation between keyframes. X-Plane uses linear-interpolation. To make the animation look smoother in X-Plane you need to add additional dataref-keyframes. However you will never reach the same smoothness as in Blender even when you keyframe every frame.
+5. Animation keyframes should always start on the first frame, with the dataref value 0, otherwise animation can end up unwanted positions/result
+
 
 ## Show / Hide animations
 
