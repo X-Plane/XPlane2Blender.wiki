@@ -3,7 +3,7 @@
 - Find out what's the best way in blender to do automated testing
 - Programatically create testing environments within blender using the Blender python API.
 - Test outputed OBJ-files against fixtures
-- Make functional unit tests.
+- Write functional unit tests
 
 Related issues: #120
 
