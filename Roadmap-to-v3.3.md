@@ -20,6 +20,8 @@ Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/1
 
 ## 3. Build 2.49 to 2.70 Migration Script
 
+Prepare 4. by creating a noop Boolean Object-Property which tells if an object is the root of an OBJ-File
+
 (Details to be added)
 
 ## 4. Split to OBJ-Files using Object hierarchies
