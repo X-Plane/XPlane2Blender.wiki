@@ -45,7 +45,7 @@ Related issues: none yet
 
 - Minimize state changes
 - Be intelligent about X-Planes default states and do not write them again
-- More user controll about what kind of states will be written (especially for materials)
+- More user controll about what kind of states will be written (especially for materials and only in a global context)
 
 Related issues: [#125](../issues/125), [#124](../issues/124)
 
