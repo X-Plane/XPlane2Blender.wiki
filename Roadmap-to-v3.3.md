@@ -5,7 +5,7 @@
 - Test outputed OBJ-files against fixtures
 - Write functional unit tests
 
-Related issues: [[#120]]
+Related issues: [#120](../issues/120)
 
 Once this is done, we are save to continue on rewrites/refactures.
 
