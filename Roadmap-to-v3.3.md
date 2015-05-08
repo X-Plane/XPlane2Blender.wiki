@@ -35,6 +35,7 @@ Find a way to support both workflows:
 - For the new workflow the XPlane-Layer Object could be attached to the root Objects, instead of the Blender-Layers
 - At the beginning of a project one should decide upon the type of workflow to use. This will be stored as a "global" property on the scene.
 - This way workflows could be switched on a per-scene basis which could have it's own benefits.
+- For the hierarchy workflow support LODs using layers
 
 (Ben to document texture validation and material validation.)
 
