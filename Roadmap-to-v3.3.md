@@ -1,7 +1,7 @@
 ## 1. Automated (regression) tests
 
 - Find out what's the best way in blender to do automated testing
-- Programatically create testing environments within blender using the Blender python API.
+- Programatically and manually create testing environments (blend files) within blender using the Blender python API.
 - Test outputed OBJ-files against fixtures
 - Write functional unit tests
 
