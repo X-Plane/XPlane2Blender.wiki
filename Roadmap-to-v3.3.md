@@ -12,7 +12,8 @@ Once this is done, we are save to continue on rewrites/refactures.
 ## 2. Rewrite of animation system
 
 - Determine what kind of transformation is really nessecary and at wich state of the export process to get from Blenders coordinate system to X-Planes
-- Move animation export into the XPlane-Objects as proposed here: [[Proposed-redesign-of-animation-export]]
+- Move animation export into the XPlane-Objects as proposed here: [[Proposed-redesign-of-animation-export]]    
+  Basically create an XPlaneBone which is representing  it's own structure/hierarchy for animations. Creates a XPlaneBone hierarchy during Export. XPlaneBones know which XPlane object they belong to.
 - Once the system is rewritten we have to test regression files made with the old version to see if the results are the same or if we need to provide (automatic) upgrade paths
 
 Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/108), [#72](../issues/72), [#69](../issues/69)
