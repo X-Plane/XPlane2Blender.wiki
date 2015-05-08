@@ -33,6 +33,8 @@ Find a way to support both workflows:
 - At the beginning of a project one should decide upon the type of workflow to use. This will be stored as a "global" property on the scene.
 - This way workflows could be switched on a per-scene basis which could have it's own benefits.
 
+(Ben to document texture validation and material validation.)
+
 Related issues: none yet
 
 ## 5. Optimize OBJ output
