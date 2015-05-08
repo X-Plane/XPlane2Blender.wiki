@@ -15,7 +15,7 @@ Once this is done, we are save to continue on rewrites/refactures.
 - Move animation export into the XPlane-Objects as proposed here: [[Proposed-redesign-of-animation-export]]
 - Once the system is rewritten we have to test regression files made with the old version to see if the results are the same or if we need to provide (automatic) upgrade paths
 
-Related issues: #127, #126, #108, #72, #69
+Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/108), [#72](../issues/72), [#69](../issues/69)
 
 ## 3. Split to OBJ-Files using Object hierarchies
 
@@ -37,13 +37,13 @@ Related issues: none yet
 - Be intelligent about X-Planes default states and do not write them again
 - More user controll about what kind of states will be written (especially for materials)
 
-Related issues: #125, #124
+Related issues: [#125](../issues/125), [#124](../issues/124)
 
 ## 5. Add nice to have features
 
-- Copying of X-Plane related object properties from one object to another (especially manipulator properties) #82
+- Copying of X-Plane related object properties from one object to another (especially manipulator properties) [#82](../issues/82)
 - Material helpers: add tools/presets to easily create materials that reflect in-game graphics as close as 
 possible
-- Support array datarefs #68
-- Tool for combining normal maps with grayscale specmaps #51
+- Support array datarefs [#68](../issues/68)
+- Tool for combining normal maps with grayscale specmaps [#51](../issues/51)
 - ...
