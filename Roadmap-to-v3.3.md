@@ -11,18 +11,34 @@ Once this is done, we are save to continue on rewrites/refactures.
 
 ## 2. Rewrite of animation system
 
-- Determine what kind of transformation is really nessecary and at wich state of the export process to get from Blenders coordinate system to X-Planes
+- Determine what kind of transformation is really necessary and at wichh state of the export process to get from Blenders coordinate system to X-Planes
+    In theory, the transform should be a simple swap-and-negate at the time of outputting the objects.  We can determine this by:
+    1. Setting the Blender->X-Plane transform matrix to identity (to essentially disable transforming) and
+    2. Confirming that OBJ export is normal "except" for the object being rotated 90 degrees due to the Y vs Z = up.  (Both coordinate systems _are_ "right-handed".)
+    3. Add swizzling "just-in-time" to each export file writer function.  This is how the 2.49 script works.  (The strategy makes development simpler by keeping all calculations in Blender's coordinate system and only changing at the last minute.)
+    4. Once the refactor is done, the old B->XP transform can be stripped out, since it is identity.
 - Move animation export into the XPlane-Objects as proposed here: [[Proposed-redesign-of-animation-export]]    
-  Basically create an XPlaneBone which is representing  it's own structure/hierarchy for animations. Creates a XPlaneBone hierarchy during Export. XPlaneBones know which XPlane object they belong to.
+  Basically create an XPlaneBone which is representing  it's own structure/hierarchy for animations. Creates a XPlaneBone hierarchy during Export. XPlaneBones know which X-Plane object they belong to.
+
+    __Open Issue:__ is it easier to build a new bone structure as a second assembly on the side and swap over, or to refactor the existing exporter in steps?
 - Once the system is rewritten we have to test regression files made with the old version to see if the results are the same or if we need to provide (automatic) upgrade paths
+
 
 Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/108), [#72](../issues/72), [#69](../issues/69)
 
 ## 3. Build 2.49 to 2.70 Migration Script
 
-Prepare 4. by creating a noop Boolean Object-Property which tells if an object is the root of an OBJ-File
+* The 2.49 exporter allows multi-export-by-OBJ where empty displays indicate that everything within the empty (in the hierarchy) will go to one file.  The DNA needs to be extended to put an XPlaneLayer on those empties.
 
-(Details to be added)
+    __Open Issue__: in 2.7 how do we know _which_ empties are object containers?  In 2.49 this is done by a prefix naming convention, but this strategy is typical of 2.49, where we can't actually create real UI for much of anything.
+
+* The 2.49 exporter also allows for per-scene export; the XPlaneLayer object needs to be analyzed to see what properties (if any) can be scene-wide in 2.49 that aren't represented anywhere in 2.70.  (This may be a very short list - from what I can tell almost every airplane feature we need is already in the XPlaneLayer, and the main issue is automation of texture detection.)
+
+* We need a script that find all string key-value pairs that have special meaning on a Blender 2.49 object and puts the properties in the right DNA in 2.70.  First task is for Ben to write a master ref of the 2.49 dictionary and create sample test cases.
+
+    __Open Issue__: Blender 2.49 uses per-face flags, which are deprecated in 2.70; a 2.70 project has the mesh broken into pieces with multiple materials to work around this.  So the spec work to figure out _what_ transition we want is non-trivial.
+
+    One option is to create a pre-export script that runs in 2.49 that copies the data to 'safe places' before Blender translates the file - this is a work-around of last resort.
 
 ## 4. Split to OBJ-Files using Object hierarchies
 
@@ -32,12 +48,13 @@ This workflow is especially interesting for scenery asset development, while the
 
 Find a way to support both workflows:
 
-- For the new workflow the XPlane-Layer Object could be attached to the root Objects, instead of the Blender-Layers
-- At the beginning of a project one should decide upon the type of workflow to use. This will be stored as a "global" property on the scene.
+- For the new workflow the XPlane-Layer Object could be attached to the root Objects, instead of the the vector of Blender-Layers within the scene.
+- At the beginning of a project one should decide upon the type of workflow to use. This will be stored as a "global" property on the scene.  (Question: can we determine at export time what work-flow was used?)
 - This way workflows could be switched on a per-scene basis which could have it's own benefits.
-- For the hierarchy workflow support LODs using layers
+- For the hierarchy workflow support LODs using layers.
 
-(Ben to document texture validation and material validation.)
+Texture and material validation: (Ben to fill in)
+
 
 Related issues: none yet
 
