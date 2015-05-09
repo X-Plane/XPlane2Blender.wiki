@@ -53,8 +53,16 @@ Find a way to support both workflows:
 - This way workflows could be switched on a per-scene basis which could have it's own benefits.
 - For the hierarchy workflow support LODs using layers.
 
-Texture and material validation: (Ben to fill in)
+Texture and material validation: the 2.49 exporter supports a more 'automatic' material work-flow:
+* The actual texture used in Blender by the author is selected for export, providing roughly WYSIWYG export.
+* Lit and normal maps are discovered automatically by naming convention.
+* Global attributes are applied automatically based on the user's stated instancing preference.
+* If the rules for material compatibility are violated, the export fails, alerting the user.
 
+The 2.49 automatic work-flow could benefit from helper tools to build appropriate materials (see step 6 - nice to have). Details to work out:
+1. How to tell if we are using automatic or manual materials (E.g. 2.49 or 2.50 mode)?
+2. If the user specifically maps a specular map that violates the 2.49 naming convention in their material, should the exporter use it?  Probably, but we need to determine how we detect this case.
+>Probably there are three possible options: hand-enter in properties (2.50), find on disk (2.49) and use the Blender material (new).
 
 Related issues: none yet
 
