@@ -56,4 +56,6 @@ This behaviour is however usefull to create colored variations of objects using 
 
 Also check that the "Emit" value under "Shading" is set to 0.0 to not make the object "glow" in X-Plane.
 
+*Note to Cycles*: If you're using Cycles to bake the textures, don't forget to switch back to "Blender Render" and assign non-cycles materials to all the objects.
+
 If you think this is a good thing [buy me a beer](./Donations).
