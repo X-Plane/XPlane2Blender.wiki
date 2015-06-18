@@ -1,9 +1,9 @@
 ## 1. Automated (regression) tests
 
-- Find out what's the best way in blender to do automated testing
-- Programatically and manually create testing environments (blend files)
-- Test outputed OBJ-files against fixtures
-- Write functional unit tests (only where test driven development is needed)
+- [x] Find out what's the best way in blender to do automated testing
+- [x] Programatically and manually create testing environments (blend files)
+- [ ] Test outputed OBJ-files against fixtures
+- [ ] Write functional unit tests (only where test driven development is needed)
 
 Related issues: [#120](../issues/120)
 
@@ -20,7 +20,7 @@ Once this is done, we are save to continue on rewrites/refactures.
 - Move animation export into the XPlane-Objects as proposed here: [[Proposed-redesign-of-animation-export]]    
   Basically create an XPlaneBone which is representing  it's own structure/hierarchy for animations. Creates a XPlaneBone hierarchy during Export. XPlaneBones know which X-Plane object they belong to.
 
-    __Open Issue:__ is it easier to build a new bone structure as a second assembly on the side and swap over, or to refactor the existing exporter in steps?
+    __Open Issue:__ is it easier to build a new bone structure as a second assembly on the side and swap over, ~~or to refactor the existing exporter in steps~~?
 - Once the system is rewritten we have to test regression files made with the old version to see if the results are the same or if we need to provide (automatic) upgrade paths
 
 
