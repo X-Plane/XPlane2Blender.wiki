@@ -2,8 +2,8 @@
 
 - [x] Find out what's the best way in blender to do automated testing
 - [x] Programatically and manually create testing environments (blend files)
-- [ ] Test outputed OBJ-files against fixtures
-- [ ] Write functional unit tests (only where test driven development is needed)
+- [x] Test outputed OBJ-files against fixtures
+- [x] Write functional unit tests (only where test driven development is needed)
 
 Related issues: [#120](../issues/120)
 
