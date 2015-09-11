@@ -36,29 +36,29 @@ Auto-detect of textures from common material: the export context should be able 
 
 Here is the proposed scheme for handing material texture assignments:
 
-Albedo
-(4 channels - RBGA)
+Albedo  
+(4 channels - RBGA)  
 Put map into blender’s <diffuse: basic color> channel
 
-LIT
-(3 channels - RGB)
+LIT  
+(3 channels - RGB)  
 Put map into blender’s <shading: emit> channel for export recognition.
 For previewing the LIT texture in the emit channel, the use alpha checkbox needs to be turned off so that it forces the use of only the RGB, otherwise it’ll blow out the LIT channel. Additionally, the LIT texture also needs to be tied to the <diffuse: basic color> channel for proper visualization. The plugin visualization slider will need to control the ratio of both channels simultaneously for the proper effect.
 
-Normal
-(2 channels - RG)
+Normal  
+(2 channels - RG)  
 Author should create a standard tangential normal map
-Blender should read the standard RGB normal map in tangent space AND with the check box saying that “yes, I’m a normal map"
+Blender should read the standard RGB normal map in tangent space AND with the check box saying that “yes, I’m a normal map"  
 Put map into blender’s <geometry: rendered normal> channel
 
-Roughness
-(1 channel - channel assignment TBD)
+Roughness  
+(1 channel - channel assignment TBD)  
 Put map into blender’s <specular: hardness> channel
 Author just needs to make a greyscale map for roughness
 OR author needs to assign a hardness value for the roughness channel within the material attributes. These need to be treated exclusively (you get one or the other, never both). The roughness map is without a doubt the most important of the texture maps and authors really need to make these maps and make them well. There are only a few cases where assigning a generic hardness value would be appropriate (a flat matte surface for example).
 
-Reflectivity
-(1 channel - channel assignment TBD)
+Reflectivity  
+(1 channel - channel assignment TBD)  
 Put map into blender’s <specular: specular reflectivity> channel
 Author just needs to make a greyscale map for reflectivity
 OR author needs to assign a value for reflectivity within the material attributes. These need to be treated exclusively.
