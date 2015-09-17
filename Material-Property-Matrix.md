@@ -25,33 +25,33 @@ Key points:
 
 This next chart lists the legality of various material properties for each class of materials.  Note that the material class itself may or may not be legal for a given export -content- (e.g. the user is working on an airplane vs an airport).
 
-|Property                    |Standard Textured|Instance Textured|Draped|Panel Textured|
-|----------------------------|-----------------|-----------------|------|--------------|
-|Albedo Tex                  |**Yes**          |**Yes*           |**Yes** | Must Be Panel|
-|Albedo Clamping             | No              | No              | **Yes**  | No           |
-|Lit Tex                     |**Yes**             | **Yes**             | **Yes**  | Must Be Panel|
-|Lit Clamping                | No              | No              | **Yes**  | No           |
-|Lit Level                   | Yes             | No              | No   | No           |
-|Normal Tex                  | **Yes**             | **Yes**             | **Yes**  | No           |
-|Normal Clamping             | No              | No              | **Yes**  | No           |
-|Normal Bumpiness            | No              | No              | **Yes**  | No           |
-|Normal UV Scaling           | No              | No              | **Yes**  | No           |
-|Specular Tex                | **Yes**             | **Yes**             | **Yes**  | No           |
-|Specular Ratio              | Yes/Deprecated  | **Yes/Deprecated**             | **Yes**  | No?          |
-|Panel Tex/Regions/Global-lit| No              | No              | No   | **Yes**          |
-|Draping                     | No              | No              | Yes  | No           |
-|Blending/Alpha Cut          | Yes             | **Yes**             | **Yes**  | No?          |
-|Dithering                   | No              | No              | **Yes**  | No           |
-|Alpha Stripping             | No              | No              | **Yes**  | No           |
-|Decals                      | No              | No              | **Yes**  | No           |
-|Hard/Deck                   | Yes             | Yes             | No   | No           |
-|No-Draw                     | Yes             | Yes             | No   | Yes          |
-|Camera Wall                 | Aircraft-Only   | Aircraft-Only   | No   | Yes          |
-|Polygon Offset              | Yes             | No              | No   | No?          |
-|Manipulation                | Aircraft-Only   | Aircraft-Only   | No   | Yes          |
-|Two-sided                   | Yes/Deprecated  | No              | No   | No?          |
-|Flat shaded                 | Yes/Deprecated  | No              | No   | No?          |
-|Diffuse/Emissive RGB        | Yes/Deprecated  | No              | No   | Noooooo...   |
+|Property                    |Standard Textured |Instance Textured |Draped   |Panel Textured |
+|----------------------------|------------------|------------------|---------|---------------|
+|Albedo Tex                  |**Yes**           |**Yes**           |**Yes**  |  Must Be Panel|
+|Albedo Clamping             |  No              |  No              |**Yes**  |  No           |
+|Lit Tex                     |**Yes**           |**Yes**           |**Yes**  |  Must Be Panel|
+|Lit Clamping                |  No              |  No              |**Yes**  |  No           |
+|Lit Level                   |  Yes             |  No              |  No     |  No           |
+|Normal Tex                  |**Yes**           |**Yes**           |**Yes**  |  No           |
+|Normal Clamping             |  No              |  No              |**Yes**  |  No           |
+|Normal Bumpiness            |  No              |  No              |**Yes**  |  No           |
+|Normal UV Scaling           |  No              |  No              |**Yes**  |  No           |
+|Specular Tex                |**Yes**           |**Yes**           |**Yes**  |  No           |
+|Specular Ratio              |  Yes/Deprecated  |**Yes/Deprecated**|**Yes**  |  No?          |
+|Panel Tex/Regions/Global-lit|  No              |  No              |  No     |**Yes**        |
+|Draping                     |  No              |  No              |  Yes    |  No           |
+|Blending/Alpha Cut          |  Yes             |**Yes**           |**Yes**  |  No?          |
+|Dithering                   |  No              |  No              |**Yes**  |  No           |
+|Alpha Stripping             |  No              |  No              |**Yes**  |  No           |
+|Decals                      |  No              |  No              |**Yes**  |  No           |
+|Hard/Deck                   |  Yes             |  Yes             |  No     |  No           |
+|No-Draw                     |  Yes             |  Yes             |  No     |  Yes          |
+|Camera Wall                 |  Aircraft-Only   |  Aircraft-Only   |  No     |  Yes          |
+|Polygon Offset              |  Yes             |  No              |  No     |  No?          |
+|Manipulation                |  Aircraft-Only   |  Aircraft-Only   |  No     |  Yes          |
+|Two-sided                   |  Yes/Deprecated  |  No              |  No     |  No?          |
+|Flat shaded                 |  Yes/Deprecated  |  No              |  No     |  No?          |
+|Diffuse/Emissive RGB        |  Yes/Deprecated  |  No              |  No     |  Noooooo...   |
 
 The following properties are assumed to be not on the materials:
 - Instance Tinting
