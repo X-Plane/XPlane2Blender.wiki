@@ -13,6 +13,7 @@ The algorithm can return:
 
 
 The algorithm:
+
     Gather a list of all materials
       For each material
         Is the material valid (requires the export context be passed in - this lets us mark illegal manipulators in scenery objects).
