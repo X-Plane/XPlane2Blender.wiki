@@ -27,7 +27,7 @@ This next chart lists the legality of various material properties for each class
 
 |Property                    |Standard Textured|Instance Textured|Draped|Panel Textured|
 |----------------------------|-----------------|-----------------|------|--------------|
-|Albedo Tex                  | Yes             | Yes             | Yes  | Must Be Panel|
+|Albedo Tex                  |*Yes*            |*Yes*            |*Yes* | Must Be Panel|
 |Albedo Clamping             | No              | No              | Yes  | No           |
 |Lit Tex                     | Yes             | Yes             | Yes  | Must Be Panel|
 |Lit Clamping                | No              | No              | Yes  | No           |
