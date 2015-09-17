@@ -1,0 +1,63 @@
+There are four over-all material-classes:
+
+1. A standard textured material, e.g. with an albedo, optional normal/emissive, etc.  Most attributes are legal!
+
+2. An instance-friendly textured material.  This is a standard textured material that does not use certain "instance-unfriendly" attributes.  For example, instance-friendly textures cannot use ATTR_emissive_rgb or ATTR_no_cull.  In other words, an instance-friendly textured material is more restricted than the standard one.
+
+3. A panel-textured material sources its texture from the panel or a panel region.
+
+4. A draped material is used for draped geometry, e.g. geometry that is cut up and applied to the ground.  It has a somewhat disjoint set of legal properties compared to standard textured materials.  For example, ATTR_emissive_rgb and ATTR_poly_os are both illegal on a draped material, but decals are legal.
+
+This table shows what kinds of materials are legal for a given object being exported.  
+
+|Mode             | Scenery Object | Scenery Object (Instanced) | Aircraft Object |
+|-----------------|----------------|----------------------------|-----------------|
+|Standard Textured|      Yes       |       No                   |     Yes         |
+|Instance-Textured|      Yes       |       Yes                  |     Yes         |
+|Panel Textured   |      No        |       No                   |     Yes         |
+|Draped           |      Yes       |       Yes                  |     No          |
+
+Key points:
+* Instanced scenery disallows the standard textured material class - only instance-textured materials are legal.
+* Aircraft objects allow panel textured materials but -not- draped materials.  (Draping is not allowed for aircraft and cannot be used to make a drop shadow!)
+
+(Note: it is an intention of this design that the material class of a texture can be derived -from- the material without knowledge 'from above' about the type of export.)
+
+This next chart lists the legality of various material properties for each class of materials.  Note that the material class itself may or may not be legal for a given export -content- (e.g. the user is working on an airplane vs an airport).
+
+|Property                    |Standard Textured|Instance Textured|Draped|Panel Textured|
+|----------------------------|-----------------|-----------------|------|--------------|
+|Albedo Tex                  | Yes             |
+|Albedo Clamping             | No              |
+|Lit Tex                     | Yes             |
+|Lit Clamping                | No              |
+|Normal Tex                  | Yes             |
+|Normal Clamping             | No              |
+|Normal Bumpiness            | No              |
+|Normal UV Scaling           | No              |
+|Specular Tex                | Yes             |
+|Specular Ratio              | Yes/Deprecated  |
+|Panel Tex/Regions/Global-lit| No              |
+|Draping                     | No              |
+|Blending/Alpha Cut          | Yes             |
+|Dithering                   | No              |
+|Alpha Stripping             | No              |
+|Decals                      | No              |
+|Hard/Deck                   | Yes             |
+|No-Draw                     | Yes             |
+|Camera Wall                 | Aircraft-Only   |
+|Polygon Offset              | Yes             |
+|Manipulation                | Aircraft-Only   |
+|Two-sided                   | Yes/Deprecated  |
+|Flat shaded                 | Yes/Deprecated  |
+|Diffuse/Emissive RGB        | Yes/Deprecated  |
+
+The following properties are assumed to be not on the materials:
+- Instance Tinting
+- Wet/dry requirements
+- Tilting
+- Slope Limits
+- Layer groups (normal and draped)
+- LOD (normal and draped)
+- Slung Load Weight
+- Object-wide shadow disable
