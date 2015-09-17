@@ -53,6 +53,14 @@ This next chart lists the legality of various material properties for each class
 |Flat shaded                 |  Yes/Deprecated  |  No              |  No     |  No?          |
 |Diffuse/Emissive RGB        |  Yes/Deprecated  |  No              |  No     |  Noooooo...   |
 
+Legal properties are **in bold face** if they must match among *all* properties of that material class for a single object.  
+
+For example, every material of material-class panel must have the same panel region/global lit properties.  Every material of material-class draped must have the same albedo texture.  
+
+By comparison, every material can have a different hard surface and deck property.
+
+From this logic, any given object may have at most two albedos: either a texture and panel, or a texture + draped albedo.
+
 The following properties are assumed to be not on the materials:
 - Instance Tinting
 - Wet/dry requirements
