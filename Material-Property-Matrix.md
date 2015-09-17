@@ -39,7 +39,7 @@ This next chart lists the legality of various material properties for each class
 |Specular Tex                |**Yes**           |**Yes**           |**Yes**  |  No           |
 |Specular Ratio              |  Yes/Deprecated  |**Yes/Deprecated**|**Yes**  |  No?          |
 |Panel Tex/Regions/Global-lit|  No              |  No              |  No     |**Yes**        |
-|Draping                     |  No              |  No              |  Yes    |  No           |
+|Draping                     |  No              |  No              | Required|  No           |
 |Blending/Alpha Cut          |  Yes             |**Yes**           |**Yes**  |  No?          |
 |Dithering                   |  No              |  No              |**Yes**  |  No           |
 |Alpha Stripping             |  No              |  No              |**Yes**  |  No           |
@@ -60,6 +60,8 @@ For example, every material of material-class panel must have the same panel reg
 By comparison, every material can have a different hard surface and deck property.
 
 From this logic, any given object may have at most two albedos: either a texture and panel, or a texture + draped albedo.
+
+Note also that for draped materials, *every* allowed material property must match between different user-created draped materials for a single object.  (In other words, where-as aspects of the standard texture material *can* vary within an object, the draped material cannot.)
 
 The following properties are assumed to be not on the materials:
 - Instance Tinting
