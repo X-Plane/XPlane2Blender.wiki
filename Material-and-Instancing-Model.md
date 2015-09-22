@@ -1,6 +1,6 @@
 # Material Model
 
-Most X-Plane properties that should be adde to Blender materials are already present.  Things that need to be added:
+Most X-Plane properties that should be added to Blender materials are already present.  Things that need to be added:
 - Draped materials.  This sets up draped geometry, which is sort of like polygon offset but cut to the ground.  Draped materials also can use their own texture and essentially get their own complete material and shader state.  
 
 Note that a number of properties are --not-- available for a draped material: polygon offset, manipulators, panel texture, camera collision, hard surfaces, etc.
