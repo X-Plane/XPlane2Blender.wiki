@@ -16,6 +16,8 @@ matrix_parent_inverse gets set once when a parenting relationship is created.  I
 
 Note that the "current" loc/rot/scale parameters of the data block are seen by setting the current animation frame - therefore an exporter "walks" our animation to extract specific key frame values.
 
+We use matrix_world to get the final total transformation of a data block; matrix_local does not have correct output when parented to a bone.
+
 # Bone Transformations
 
 Bones live inside an armature, and the armature is a data-block.  Therefore everything above applies to the outer armature itself.  This does not have an affect on bone animations; the armature's data block transform has the same effect as the armature being parented into an empty display with a transform.
@@ -39,3 +41,5 @@ Fortunately, since these values are not key-framed, we can simply extract them a
 ## Pose Bones
 
 Pose bones contain further transformations (loc/rot/scale) that are key-framed to move the bones around. Like data blocks, we get the translation, scale and rotation directly as member data, and the rotation mode affects both interpolation and the representation of the rotation.  Pose bone data is available in pose and object mode.
+
+The data field matrix contains the pose bone's position relative to the armature.
