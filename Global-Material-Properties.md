@@ -15,7 +15,7 @@ Global properties are only found in the header of an OBJ file.
 | ATTR_layer_group | group offset | draws this object grouped in one layer. See [valid layer groups](#valid-layer-groups). Offset is an integer between -5 and +5 and used to further refine drawing order.
 | ATTR_layer_group_draped | group offset | establishes the layer group for draped geometry. Group and offset are same as in `ATTR_layer_group` |
 | ATTR_LOD_draped | max_LOD | establishes the maximum LOD distance for draped geometry. if it is omitted, draped geometry will take the maximum OBJ LOD distance. |
-| TEXTURE_DRAPED | ratio filename | texture for draped geometry. Ratio specifies resolution relative to the albedo texture. **All other texture properties for draped geometry in the object must directly follow after this.** |
+| TEXTURE_DRAPED | filename | texture for draped geometry. **All other texture properties for draped geometry in the object must directly follow after this.** |
 | TODO: add missing draped texture properties | | |
 
 
