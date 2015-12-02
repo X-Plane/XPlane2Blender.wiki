@@ -1,5 +1,5 @@
 This table contains all global properties that refer to materials.
-Global properties are onyl found in the header of an OBJ file.
+Global properties are only found in the header of an OBJ file.
 
 | Name | Arguments | Description |
 |------|-----------|-------------|
