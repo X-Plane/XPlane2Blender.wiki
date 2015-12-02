@@ -12,4 +12,21 @@ Global properties are only found in the header of an OBJ file.
 | GLOBAL_tint | albeto_tint emissive_tint | variance in brightness for instanced objects. The ratios are from 0.0 (no darkening, the default) to 1.0 |
 | GLOGAL_no_shadow | | marks an object as being entirely excluded from shadowing |
 | GLOBAL_cockpit_lit | | changes `ATTR_cockpit` to use 3-d lighting, and it changes `ATTR_cockpit_region` to allow translucency |
-| 
+| ATTR_layer_group | group offset | draws this object grouped in one layer. See [valid layer groups](#valid-layer-groups). Offset is an integer between -5 and +5 and used to further refine drawing order.
+| ATTR_layer_group_draped | group offset | establishes the layer group for draped geometry. Group and offset are same as in `ATTR_layer_group` |
+| ATTR_LOD_draped | max_LOD | establishes the maximum LOD distance for draped geometry |
+
+
+### valid layer groups
+
+- `terrain`
+- `beaches`
+- `shoulders`
+- `taxiways`
+- `runways`
+- `markings`
+- `airports`
+- `roads`
+- `objects`
+- `light_objects`
+- `cars`
