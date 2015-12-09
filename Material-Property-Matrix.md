@@ -10,12 +10,12 @@ There are four over-all material-classes:
 
 This table shows what kinds of materials are legal for a given object being exported.  
 
-|Mode             | Scenery Object | Scenery Object (Instanced) | Aircraft Object |Key Slot|
-|-----------------|----------------|----------------------------|-----------------|--------|
-|Standard Textured|      Yes       |       No                   |     Yes         |Object  |
-|Instance-Textured|      Yes       |       Yes                  |     Yes         |Object  |
-|Panel Textured   |      No        |       No                   |     Yes         |Panel   |
-|Draped           |      Yes       |       Yes                  |     No          |Draped  |
+|Export Type      |Static Scenery|Instanced Static Scenery|Dynamic Scenery|Aircraft Object|Key Slot|
+|-----------------|--------------|------------------------|---------------|---------------|--------|
+|Standard Textured|      Yes     |       No               |  Yes          |     Yes       |Object  |
+|Instance-Textured|      Yes     |       Yes              |  Yes          |     Yes       |Object  |
+|Panel Textured   |      No      |       No               |  No           |     Yes       |Panel   |
+|Draped           |      Yes     |       Yes              |  No           |     No        |Draped  |
 
 Key points:
 * Instanced scenery disallows the standard textured material class - only instance-textured materials are legal.
