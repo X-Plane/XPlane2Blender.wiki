@@ -37,3 +37,30 @@ Expected result: failure.  Textures A and B can't both be used for draping
 - Draped tex B, specular 0.5
 - Draped tex B, specular 0.7
 Expected result: failure.  The draped texture can't have two different specularities.
+
+## Illegal use of panel texture
+2 Materials are used:
+- Non-draped texture A
+- Panel texture B
+Expected result: failure.  Panel texture is illegal in scenery objects.
+
+# Instanced Scenery Tests
+These tests apply to an instanced scenery object
+
+## Two materials, Same Specularity, different surface
+The instanced object has two materials:
+- Texture A, specularity 0.5, asphalt surface
+- Texture A, specularity 0.5, concrete surface
+Expected result: object exports, GLOBAL_specular used to set up specularit,y ATTR_hard appears in object.
+
+## Two materials, Variable Specularity
+The instanced object has two materials:
+- Texture A, specularity 0.5
+- Texture A, specularity 1.0
+Expected result: export fails, specularity mismatch in an instanced object.
+
+## Two materials, With Draping
+The instanced object has two materials:
+- Texture A, not draped, specular 0.5
+- Texture B, draped, specular 1.0
+Expected result: export passes, specularity and texture set up separately for draped vs not draped objects.
