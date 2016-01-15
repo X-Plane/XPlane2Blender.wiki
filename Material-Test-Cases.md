@@ -64,3 +64,33 @@ The instanced object has two materials:
 - Texture A, not draped, specular 0.5
 - Texture B, draped, specular 1.0
 Expected result: export passes, specularity and texture set up separately for draped vs not draped objects.
+
+# Aircraft Object Test Cases
+All objects in this test case sub-section are aircraft-attached objects, with a valid panel texture set up for the project.
+
+## Two materials, Panel Test
+The object has two materials:
+- One panel texture and
+- One object texture
+Expected result: export passes, using ATTR_cockpit
+
+## Two Material Draping Rejection Test
+The object has three materials:
+- One panel texture
+- One object texture
+- One draped
+Expected result: Export fails, draping is not allowed in aircraft-attached object.
+
+## Two Material Manipulator Rejection Test
+The object has two materials:
+- One panel texture
+- One object texture.
+The object texture mesh has a manipulator set; the export fails due to a manipulator in a non-cockpit object.
+
+# Cockpit Object Test Cases
+
+## Two Material Manipulator, Solid Camera Test
+## 
+
+## Two Material Draping
+## Two Material Hard Surface
