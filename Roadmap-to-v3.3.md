@@ -1,4 +1,4 @@
-## 1. Automated (regression) tests
+## 1. [Done] Automated (regression) tests
 
 - [x] Find out what's the best way in blender to do automated testing
 - [x] Programatically and manually create testing environments (blend files)
@@ -9,7 +9,7 @@ Related issues: [#120](../issues/120)
 
 Once this is done, we are save to continue on rewrites/refactures.
 
-## 2. Rewrite of animation system
+## 2. [Done] Rewrite of animation system
 
 - Determine what kind of transformation is really necessary and at wichh state of the export process to get from Blenders coordinate system to X-Planes
     In theory, the transform should be a simple swap-and-negate at the time of outputting the objects.  We can determine this by:
@@ -40,7 +40,7 @@ Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/1
 
     One option is to create a pre-export script that runs in 2.49 that copies the data to 'safe places' before Blender translates the file - this is a work-around of last resort.
 
-## 4. Split to OBJ-Files using Object hierarchies
+## 4. [Done] Split to OBJ-Files using Object hierarchies
 
 This will support another workflow where one OBJ-File is created for all objects that are parented under a root (Empty) Object.
 
@@ -66,7 +66,7 @@ The 2.49 automatic work-flow could benefit from helper tools to build appropriat
 
 Related issues: none yet
 
-## 5. Optimize OBJ output
+## 5. [Done] Optimize OBJ output
 
 - Minimize state changes
 - Be intelligent about X-Planes default states and do not write them again
