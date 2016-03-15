@@ -1,1 +1,1 @@
-Documentatio has moved to: https://der-on.gitbooks.io/xplane2blender-docs/content
+Documentatio has moved to: https://der-on.gitbooks.io/xplane2blender-docs/content/
