@@ -9,7 +9,19 @@
 
 4. Auto-detect textures is OFF, the textures in the materials do NOT match each other OR what's in the maually-typed-in slot in the layer. Also something ELSE is mismatched in the materials. Export fails. The test case has to confirm that verification FAILED. (This is the "failing auto-detect off" case and is needed to prove that we didn't pass test case 2 by killing ALL validation.) You can produce this 4th error case by setting the layers export mode to "instanced" and using different specular levels on the two cubes.
 
+# Related Unit Tests
 ## autodetect_textures_1
-Tests
 0. Successfully discovers (color, night, normal) for TEXTURE, TEXTURE_LIT, and TEXTURE_NORMAL, respectively
-1. Autodetect is ON, textures in materials of Cube and Cube.001 do match. Export succeeds with the correct textures.
+1. Autodetect is ON, textures in materials of Cube and Cube.001 do match. Export succeeds with the correct textures. 
+
+Output compared with fixture for same TEXTURE directives.
+
+## autodetect_textures_2
+2. Autodetect is ON, albedo texture in materials of Cube and Cube.001 do NOT match. Export fails.
+
+Test expects 1 error.
+
+## autodetect_textures_3
+3. Autodetect is OFF, materials of Cube and Cube.001 don't match. Manual override textbox has Export succeeds.
+
+Output compared with fixture for TEXTURE directive that matches the manual override box.
