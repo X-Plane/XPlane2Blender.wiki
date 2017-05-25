@@ -22,6 +22,11 @@ Output compared with fixture for same TEXTURE directives.
 Test expects 1 error.
 
 ## autodetect_textures_3
-3. Autodetect is OFF, materials of Cube and Cube.001 don't match. Manual override textbox has Export succeeds.
+3. Autodetect is OFF, materials of Cube and Cube.001 don't match. Manual override textbox has different image path entered. Export succeeds.
 
 Output compared with fixture for TEXTURE directive that matches the manual override box.
+
+## autodetect_textures_4
+4. Autodetect is OFF, materials of Cube and Cube.001 don't match and have differing specular intensity values in their properties. Manual override textbox has different image path entered. Export fails.
+
+Test expects 1 error.
