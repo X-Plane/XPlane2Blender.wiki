@@ -1,8 +1,9 @@
 # XPlane2Blender Version Spec
 
 In short:
-- Legacy (pre-3.4.0-beta.5):``major.minor.revision``, and possibly having "-beta.#" after it
-- Modern:``major.minor.revision-((""|dev).0|(alpha|beta|rc).[0-9])+data_model_number.YYYYMMDDHHMMSS
+Modern: ``major.minor.revision-build_type.build_type_version+data_model_version.build_number``
+
+Anything that doesn't match this will be called a legacy build, and will have 0's for their values.
 
 ## Components
 
@@ -69,6 +70,12 @@ Legacy: ``major.minor.revision``
 In .blend files, the current version will be saved in ``bpy.props.scene.xplane.xplane2blender_version`` as a PropertyGroup. In addition, a history of every history will be stored in ``bpy.props.scene.xplane.xplane2blender_version_history`` as a CollectionProperty.
 
 bpy.props.scene['xplane2blender_version'] will be deprecated, it's contents will be copied to the new format, however much possible, and deleted to avoid confusion.
+
+# Build Script
+The build script will need to replace the following source code locations
+Location | Content
+bl_info's "warning" member|Warning messages when not in a release candidate
+
 
 ## Other project version numbers
 Future tag numbers will only include the addon version, build_type, and build_type_version without the v. Topic branches will continue to start with their bug number (always!) Testing cycles branches are in the form of v3-4 (doesn't start with a number, like topic branches do).
