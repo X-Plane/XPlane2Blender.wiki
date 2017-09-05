@@ -1,6 +1,9 @@
-#XPlane2Blender Version Spec
+# XPlane2Blender Version Spec
 
-In short: ``major.minor.revision-(alpha|beta|rc)(# > 0)+data_model_number.YYYYMMDDHHMMSS
+In short:
+- Legacy (pre-3.4.0-beta.5):``major.minor.revision``, and possibly having "-beta.#" after it
+- Modern:``major.minor.revision-((""|dev).0|(alpha|beta|rc).[0-9])+data_model_number.YYYYMMDDHHMMSS
+
 ## Components
 
 ### Blender Version
@@ -26,7 +29,7 @@ Type|Description
 "beta" | For beta cycle
 "rc" | Stands for "release candidate", used for when we count a version of the software as a full public release
 "" | Legacy build numbers that do not use this information
-"dev" | Unstable development build
+"dev" | Unstable pre-alpha development build
 
 Another indicator of how safe it is to use this version on production planes, rc and (some) legacy build numbers being really the only safe versions to use. Anything else gets an entry in ``bl_info["warning"]`` and in the UI.
 
@@ -45,6 +48,36 @@ Defined in ``xplane_config``, as CURRENT_DATA_MODEL_NUMBER
 - When merging, always take the greater of the CURRENT_DATA_MODEL_NUMBER
 
 ### Build Number
-Defined in ``xplane_helpers``, XPlane2BlenderVersion.__build_number
 - A string representing if there is a build number or not. If there is a build number, it represents the YYYYMMDDHHMMSS from the unix epoch in UTC time zone when the build was created.
 - If there is no build number, .__build_number development copy of XPlane2Blender copy without a build number (a development build) will get "NONE"
+- Build numbers are created every time the build script is run
+
+## Data Definitions
+
+Keep track of, can tell  have to change between branches and remember to change version
+Don't keep track of, can't use information
+
+Component|Data Definition|Git Tracked?|On Merge
+|---|---|---|---|
+Blender Version|``bl_info["version"]`` in ``__init__.py``|Yes|Take what makes sense
+Build Type|``CURRENT_BUILD_TYPE`` in ``xplane_config.py|Build type should be kept from its parent branch during a testing cycle|Take what makes sense
+Build Type Version|``CURRENT_BUILD_TYPE_VERSION`` in ``xplane_config.py|Yes, always|Take what makes sense
+Data Model Version|``CURRENT_DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment
+Build Number|Either "NONE", as defined in ``XPlane2BlenderVersion``, or hardcoded from build script|Never
+
+For parsing, comparing, and querying information about the XPlane2Blender Version, code should use the **read-only** ``XPlane2BlenderVersion`` class.
+
+It contains a clean, corrected, copy of the versioning data in one place. The current version of the program can be found in ``xplane_config.XPLANE2BLENDER_VER``.
+
+## Human readable formats
+
+The version will be exposed to the user in the following ways
+- In the addons menu, when in a non-release candidate build a warning will be displayed using ``bl_info["warning"]``
+- In the scene settings, before the XPlaneLayers section or (in root mode) Advanced Settings, with degrees of warning as needed
+- In the footer of every OBJ file
+- In the file name of build .zips, **with .'s replaced with _'s** and starting with **io_xplane2blender_**.
+
+As per semantic versioning, here is a rough regex (without capturing groups) to capture what our version number
+
+## Binary Data
+In .blend files, the current version will be saved in bpy.props.scene.xplane.xplane2blender_version.
