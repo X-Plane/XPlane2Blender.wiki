@@ -18,7 +18,7 @@ Revision - Smaller features and bug fixes
 ### Build Type
 - A string of from the legal build_types (see table below)
 
-Type (In order of precedence)|Description
+Type (in order of precedence)|Description
 |---|---|
 "legacy" | Legacy build numbers, blender addon version will be only valid information.
 "dev" | Unstable pre-alpha development build
@@ -30,29 +30,27 @@ Another indicator of how safe it is to use this version on production scenes. Le
 
 ### Build Type Version
 - An int representing which iteration in the development cycle of the chosen build type
-- "alpha", "beta", and "rc"'s build type version always increment with every new release and is >= 1. "legacy" and "dev" always have a build type of number of 0.
+- "alpha", "beta", and "rc"'s build type version always increment with every new release and is always >= 1. "legacy" and "dev" always have a build type of number of 0.
 
 ### Data Model Version
-- An int representing the version of data model XPlane2Blender, referring to the collection constants, properties, and how the updater hands forwards and backwards compatibility
-- Must be incremented with every change of xplane_constants, xplane_props, or xplane_updater. Always > 1, except for legacy builds.
+- An int representing the version of data model XPlane2Blender; the collection constants, properties, and how the updater handles forwards and backwards compatibility
+- Must be incremented with every change of anything that affects the XPlane2Blender data model, almost entirely found in xplane_constants, xplane_props, and xplane_updater. Always 0 for legacy builds, a number > 1 for every other build type
 - When merging, always take the greater of the differences, and increment again
 
 ### Build Number
-- A string representing if there is a build number or not. If there is a build number, it represents the YYYYMMDDHHMMSS from the Unix epoch in UTC time zone when the build was created. No build number is stored as '', but is shown as "NONE"
+- A string representing the build number, the YYYYMMDDHHMMSS from the Unix epoch in UTC. No build number is stored as an empty string, but shown as "NONE".
 - Build numbers are created every time the build script is run
 
-## Data Definitions
+## Location of Definitions
 Component|Data Definition|Git Tracked?|On Merge
 |---|---|---|---|
 Blender Version|``bl_info["version"]`` in ``__init__.py``|Yes|Take what makes sense
-Build Type|``CURRENT_BUILD_TYPE`` in ``xplane_config.py|Build type should be kept from its parent branch during a testing cycle|Take what makes sense
-Build Type Version|``CURRENT_BUILD_TYPE_VERSION`` in ``xplane_config.py|Yes, always|Take what makes sense
-Data Model Version|``CURRENT_DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment
-Build Number|Either "NONE", as defined in ``XPlane2BlenderVersion``, or hardcoded from build script|Never
+Build Type|``BUILD_TYPE`` in ``xplane_config.py|Build type should be kept from its parent branch during a testing cycle|Take what makes sense
+Build Type Version|``BUILD_TYPE_VERSION`` in ``xplane_config.py|Yes, always|Take what makes sense
+Data Model Version|``DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment
+Build Number|``BUILD_NUMBER`` in ``xplane_config.py``|No, only the build script will replace the value of that constant|N/A
 
-For parsing, comparing, and querying information about the XPlane2Blender Version, code should use the **read-only** ``XPlane2BlenderVersion`` class.
-
-It contains a clean, corrected, copy of the versioning data in one place. The current version of the program can be found in ``xplane_config.XPLANE2BLENDER_VER``.
+For parsing, comparing, and querying information about the XPlane2Blender Version, code should use the **read-only** ``XPlane2BlenderVersion`` blender property. It contains a clean, corrected, copy of the versioning data in one place. The current version of the program can be found in ``xplane.xplane2blender_ver.CURRENT``.
 
 ## Human readable formats
 
@@ -70,7 +68,7 @@ Legacy: ``major.minor.revision``
 ## Binary Data
 In .blend files, the current version will be saved in ``bpy.props.scene.xplane.xplane2blender_version`` as a PropertyGroup. In addition, a history of every history will be stored in ``bpy.props.scene.xplane.xplane2blender_version_history`` as a CollectionProperty.
 
-bpy.props.scene['xplane2blender_version'] will be deprecated, it's contents will be copied to the new format and erased to avoid confusion.
+bpy.props.scene['xplane2blender_version'] will be deprecated, it's contents will be copied to the new format, however much possible, and deleted to avoid confusion.
 
 ## Other project version numbers
 Future tag numbers will only include the addon version, build_type, and build_type_version without the v. Topic branches will continue to start with their bug number (always!) Testing cycles branches are in the form of v3-4 (doesn't start with a number, like topic branches do).
