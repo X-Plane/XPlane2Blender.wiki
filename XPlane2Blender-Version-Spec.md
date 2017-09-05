@@ -80,4 +80,6 @@ The version will be exposed to the user in the following ways
 As per semantic versioning, here is a rough regex (without capturing groups) to capture what our version number
 
 ## Binary Data
-In .blend files, the current version will be saved in bpy.props.scene.xplane.xplane2blender_version.
+In .blend files, the current version will be saved in ``bpy.props.scene.xplane.xplane2blender_version`` as a PropertyGroup. In addition, a history of every history will be stored in ``bpy.props.scene.xplane.xplane2blender_version_history`` as a CollectionProperty.
+
+bpy.props.scene['xplane2blender_version'] will be deprecated, it's contents will be copied to the new format and erased to avoid confusion.
