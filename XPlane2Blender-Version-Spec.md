@@ -3,7 +3,7 @@
 In short:
 Modern: ``major.minor.revision-build_type.build_type_version+data_model_version.build_number``
 
-Anything that doesn't match this will be called a legacy build, and will have 0's for their values.
+Anything that doesn't match this will be called a legacy build, and any components that didn't exist in the legacy version will have 0's (or equivalent) for their values.
 
 ## Components
 
