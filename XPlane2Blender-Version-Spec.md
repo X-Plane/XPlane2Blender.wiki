@@ -39,8 +39,8 @@ Another indicator of how safe it is to use this version on production scenes. Le
 - When merging, always take the greater of the differences, and increment again
 
 ### Build Number
-- A string representing the build number, the YYYYMMDDHHMMSS from the Unix epoch in UTC. No build number is stored as an empty string, but shown as "NONE".
-- Build numbers are created every time the build script is run
+- A string representing the build number, the YYYYMMDDHHMMSS from the Unix epoch in UTC. No build number is stored as "NO_BUILD_NUMBR" and is shown as such.
+- Build numbers are created (preferably) every time the build script is run or (worst case) by hand **with extreme care**.
 
 ## Location of Definitions
 Component|Data Definition|Git Tracked?|On Merge
@@ -50,8 +50,6 @@ Build Type|``BUILD_TYPE`` in ``xplane_config.py|Build type should be kept from i
 Build Type Version|``BUILD_TYPE_VERSION`` in ``xplane_config.py|Yes, always|Take what makes sense
 Data Model Version|``DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment
 Build Number|``BUILD_NUMBER`` in ``xplane_config.py``|No, only the build script will replace the value of that constant|N/A
-
-For parsing, comparing, and querying information about the XPlane2Blender Version, code should use the **read-only** ``XPlane2BlenderVersion`` blender property. It contains a clean, corrected, copy of the versioning data in one place. The current version of the program can be found in ``xplane.xplane2blender_ver.CURRENT``.
 
 ## Human readable formats
 
@@ -67,7 +65,7 @@ Modern: ``major.minor.revision-build_type.build_type_version+data_model_version.
 Legacy: ``major.minor.revision``
 
 ## Binary Data
-In .blend files, the current version will be saved in ``bpy.props.scene.xplane.xplane2blender_version`` as a PropertyGroup. In addition, a history of every history will be stored in ``bpy.props.scene.xplane.xplane2blender_version_history`` as a CollectionProperty. **We will never accept an invalid version into the history.**
+In .blend files, the current version will be saved in ``bpy.props.scene.xplane.xplane2blender_version`` as a PropertyGroup. In addition, a history of every version that the .blend file ever encountered will be stored in ``bpy.props.scene.xplane.xplane2blender_version_history`` as a CollectionProperty. **We will never accept an invalid version into the history.**
 
 bpy.props.scene['xplane2blender_version'] will be deprecated, it's contents will be copied to the new format, however much possible, and deleted to avoid confusion.
 
@@ -78,4 +76,4 @@ bl_info's "warning" member|Warning messages when not in a release candidate
 
 
 ## Other project version numbers
-Future tag numbers will only include the addon version, build_type, and build_type_version without the v. Topic branches will continue to start with their bug number (always!) Testing cycles branches are in the form of v3-4 (doesn't start with a number, like topic branches do).
+Future tag numbers will only include the addon version, build_type, and build_type_version prepended with a v. Topic branches will continue to start with their bug number (always!) Testing cycles branches are in the form of v3-4 (doesn't start with a number, like topic branches do).
