@@ -12,9 +12,9 @@ Anything that doesn't match this will be called a legacy build, and any componen
 
 Used to tell Blender the version of the addon, communicate to users the major differences in versions of the program.
 
-Major - Only increments with major versions of Blender or the program itself
-Minor - Only increments with when introducing large backwards compatibility issues
-Revision - Smaller features and bug fixes
+- Major - Only increments with major versions of Blender or the program itself
+- Minor - Only increments with when introducing large backwards compatibility issues
+- Revision - Smaller features and bug fixes
 
 ### Build Type
 - A string of from the legal build_types (see table below)
