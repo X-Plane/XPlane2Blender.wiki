@@ -63,7 +63,6 @@ The version will be exposed to the user in the following ways
 - In the addons menu, when in a non-release candidate build a warning will be displayed using ``bl_info["warning"]``
 - In the scene settings, before the XPlaneLayers section or (in root mode) Advanced Settings, with degrees of warning as needed
 - In the footer of every OBJ file
-- In the file name of build .zips, **with .'s replaced with _'s** and starting with **io_xplane2blender_**.
 
 As per semantic versioning, here is a rough regex (without escapes or capturing groups) to capture what our version number looks like
 Modern: ``major.minor.revision-build_type.build_type_version+data_model_version.build_number``
