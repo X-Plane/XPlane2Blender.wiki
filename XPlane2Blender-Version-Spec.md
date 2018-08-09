@@ -1,9 +1,15 @@
 # XPlane2Blender Version Spec
 
 In short:
-Modern: ``major.minor.revision-build_type.build_type_version+data_model_version.build_number``
+Modern: (``{ }`` is used for visual separation only, not part of the spec
+
+    {major}.{minor}.{revision}-{build type}.{build type version}+{data model version}.{build number}
 
 Anything that doesn't match this will be called a legacy build, and any components that didn't exist in the legacy version will have 0's (or equivalent) for their values.
+
+Due to the limitations of Github's allowed names for zip files, the naming scheme is slightly altered for file uploads. (This has been accidentally changed several times, so, consider 3.5.0-beta.2 to be a fresh start of this system)
+
+    {major}_{minor}_{revision}-{build type}_{build type version}-{data model version}_{build number}
 
 ## Components
 
@@ -48,7 +54,7 @@ Component|Data Definition|Git Tracked?|On Merge
 Blender Version|``bl_info["version"]`` in ``__init__.py``|Yes|Take what makes sense
 Build Type|``BUILD_TYPE`` in ``xplane_config.py|Build type should be kept from its parent branch during a testing cycle|Take what makes sense
 Build Type Version|``BUILD_TYPE_VERSION`` in ``xplane_config.py|Yes, always|Take what makes sense
-Data Model Version|``DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment
+Data Model Version|``DATA_MODEL_VERSION`` in ``xplane_config.py``|Yes, always|If changing key files, take whichever is higher and increment by 1
 Build Number|``BUILD_NUMBER`` in ``xplane_config.py``|No, only the build script will replace the value of that constant|N/A
 
 ## Human readable formats
