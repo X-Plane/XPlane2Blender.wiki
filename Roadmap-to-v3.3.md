@@ -24,7 +24,7 @@ Once this is done, we are save to continue on rewrites/refactures.
 - Once the system is rewritten we have to test regression files made with the old version to see if the results are the same or if we need to provide (automatic) upgrade paths
 
 
-Related issues: [#127](../issues/127), [#126](../issues/126), [#108](../issues/108), [#72](../issues/72), [#69](../issues/69)
+Related issues: [#127](../issues/127), ~[#126](../issues/126), [#108](../issues/108), [#72](../issues/72), [#69](../issues/69)~
 
 ## 3. Build 2.49 to 2.70 Migration Script
 
