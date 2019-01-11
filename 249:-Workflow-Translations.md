@@ -15,7 +15,13 @@ The exporter recurses (if an empty starts with 'GRP') down the tree looking for 
 
 Anything not under one of these special empties is ignored.
 
-Layer 1, 2, and 3 are used for determining what gets put in ATTR_LODs.
+### Map to 2.78
+This is basically exactly Root Object Mode. We can use the special empties as where to set Root Object. Properties like the name can be carried over to fill out the XPlaneLayer properties.
 
-## Map to 2.78
-This is basically exactly Root Object Mode. We can use the special empties as where to set Root Objects.
+## Export to X-Plane v8/v9 Object (.obj)
+The exporter collects every valid object in the scene and writes an OBJ. The name is based off of the Scene name (or the .blend file name if the scene's name is "Scene").
+
+Layers 1, 2, and 3 are used for determining what gets put in ATTR_LODs. Layers 4-20 are ignored.
+
+### Map to 2.78
+We will make one Root Object and put all top level objects under it.
