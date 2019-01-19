@@ -25,3 +25,8 @@ The exporter collects every valid object in the scene and writes an OBJ. The nam
 We will make one Root Object and put all top level objects under it.
 
 In both layers 1, 2, and 3 are used for determining what gets put in ATTR_LODs. Layers 4-20 are ignored.
+
+## Preparing X-Plane Layers
+2.49 Concept|  | 2.7x Layer/Root Object Property
+-------------|---------------------------------
+OBJ Name |
