@@ -28,5 +28,5 @@ In both layers 1, 2, and 3 are used for determining what gets put in ATTR_LODs. 
 
 ## Preparing X-Plane Layers
 2.49 Concept|  | 2.7x Layer/Root Object Property
--------------|---------------------------------
-OBJ Name |
+-------------|---|--------------------------------
+OBJ Name | |
