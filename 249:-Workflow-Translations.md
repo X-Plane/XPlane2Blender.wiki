@@ -16,7 +16,7 @@ The exporter recurses (if an empty starts with 'GRP') down the tree looking for 
 Anything not under one of these special empties is ignored.
 
 ### Map to 2.78
-This is basically exactly Root Object Mode. We can use the special empties as where to set Root Object. Properties like the name can be carried over to fill out the XPlaneLayer properties.
+This is basically exactly Root Object Mode. We're only supporting top level empties whose names start with "OBJ". Either the name - "OBJ" or `rname` property can be used to fill out XPlaneLayer properties.
 
 ## Export to X-Plane v8/v9 Object (.obj)
 The exporter collects every valid object in the scene and writes an OBJ. The name is based off of the Scene name (or the .blend file name if the scene's name is "Scene").
