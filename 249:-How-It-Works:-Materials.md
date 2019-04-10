@@ -11,8 +11,7 @@ The material model from 2.49 is very different from 2.7x's file.
         - line 1293-1348, finding face props
         - line 1391-1514, more of the same as 1293-1348?
     - line 1642-1984, XPlaneExport8_util.updateAttr - the thing that actually writes ATTRs
-
-- XPlaneMat2Tex.py 
-- XPlanePanelRegions.py
+- XPlaneMat2Tex.py, only a helper script. Doesn't help much, except with intentions?
+- XPlanePanelRegions.py, dialog box to interact with PanelRegionHandler in XPlaneUtils.py
 - XPlaneUtils.py
 
