@@ -133,8 +133,8 @@ line 1338-1341, 1435-1438 (repeats because of giant if hasanim block {?})
 
 2.49 Use | 2.49 Effect | 2.78 Use
 ---------|-------------|---------
- `if TEX and (doesn't have TILES or LIGHT) or self.iscockpit` | Writes `ATTR_poly_os` | mat.xplane.poly_os = 2 (see line 1752)
- `if TEX and (has TILES or LIGHT) and has_prop("ATTR_draped")` | Writes `ATTR_draped` | mat.xplane.draped = True
+ `if 2 or more TexFaces have different TILES or LIGHT (but no "ATTR_draped") | Writes `ATTR_poly_os 2` and resets to `ATTR_poly_os 0` | mat.xplane.poly_os = 2 (see line 1752)
+ `if (has TILES or LIGHT) and has_prop("ATTR_draped")` | Writes `ATTR_draped` | mat.xplane.draped = True
 
 ### Has SHADOW
 Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
