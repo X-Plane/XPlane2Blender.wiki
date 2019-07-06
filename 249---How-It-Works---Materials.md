@@ -84,7 +84,7 @@ Materials are far less used in 2.49. They are only used (per object or, gulp, pe
 
 A list of buttons that concern us:
 
-2.49 Location             | 2.49 API Name             | 2.7x Material Location*   | Blender 2.7x API Name
+2.49 Location             | 2.49 API Name             | 2.7x Material Location*       | Blender 2.7x API Name
 --------------------------|---------------------------|-------------------------------|-----------------------
 Texture Face > Collision  | Mesh.FaceModes.DYNAMIC    | [ ] Physics                   | game_settings.physics
 Texture Face > Invisible  | Mesh.FaceModes.INVISIBLE  | Game Settings > Invisible     | game_settings.invisible
@@ -99,7 +99,10 @@ Texture Face > Clip Alpha | Mesh.FaceTranspModes.CLIP | Game Settings > Alpha Bl
 
 *\*Blender's Render Engine must be "Blender Game" to see it in the UI
 
-*\*\*See `blender/blenkernel/intern/material.c`, lines 1834 to 1869 for whats up
+*\*\*See `blender/blenkernel/intern/material.c`, lines 1834 to 1869 for whats really up! By using CTypes we can get
+the real value per face.
+
+## How These Buttons Are Used
 
 All in XPlaneExport8_util.py
 
@@ -133,8 +136,8 @@ line 1338-1341, 1435-1438 (repeats because of giant if hasanim block {?})
 
 2.49 Use | 2.49 Effect | 2.78 Use
 ---------|-------------|---------
- `if 2 or more TexFaces have different TILES or LIGHT (but no "ATTR_draped") | Writes `ATTR_poly_os 2` and resets to `ATTR_poly_os 0` | mat.xplane.poly_os = 2 (see line 1752)
- `if (has TILES or LIGHT) and has_prop("ATTR_draped")` | Writes `ATTR_draped` | mat.xplane.draped = True
+ `if not ISCOCKPIT and (has TILES or LIGHT) and no "ATTR_draped"`| Writes `ATTR_poly_os 2` and resets to `ATTR_poly_os 0` | mat.xplane.poly_os = 2 (see line 1752)
+ `if not ISCOCKPIT and (has TILES or LIGHT) and "ATTR_draped"`| Writes `ATTR_draped` | mat.xplane.draped = True
 
 ### Has SHADOW
 Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
@@ -157,9 +160,6 @@ Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
 Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
 -------------|-----------|----------------------|---------
 1350, 1447| `if not INVISIBLE and DYNAMIC and not self.iscockpit and (self.additive_lod or object.Layer&1) and not mode&Mesh.FaceModes.DYNAMIC` | Since DYNAMIC is by default on, we need to turn it off. Dumb. Writes, ATTR_hard | mat.xplane.solid_camera = True
-
-
-
 
 ### Game Properties Of Note
 `if has_prop(object,'deck') and int(get_prop(object,'deck','0')):, write ATTR_hard_deck | mat.xplane.deck = True`
@@ -194,7 +194,8 @@ has_prop | type | default | Dest
 'ATTR_shadow_blend'|int or float| 0.5 | blendRatio
 'ATTR_draped'| bool? check exists | None |mat.xplane.draped
 
-### 
+## Material Settings
+2.49 doesn't have many. Diffuse and Emissive RGB have been deprecated, so `Buttons > Material > Shaders > Spec` is really all we care about.
 
 # 2.7x conversion plan
 Then in 2.7x we'll
