@@ -197,6 +197,8 @@ has_prop | type | default | Dest
 ## Material Settings
 2.49 doesn't have many. Diffuse and Emissive RGB have been deprecated, so `Buttons > Material > Shaders > Spec` is really all we care about.
 
+Object-linked Material Datablocks are ignored by XPlane2Blender 2.49.
+
 # 2.7x conversion plan
 Then in 2.7x we'll
 
