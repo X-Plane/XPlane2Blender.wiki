@@ -129,7 +129,7 @@ Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 ---|---------|-------------|---------
 1343+| if TEX and self.ispanelok and mode&Mesh.FaceModes.TEX: | Sets flags and regions | None? 
-1347: elif f.image and 'panel.' in f.image.name.lower():
+1347| f.image and 'panel.' in f.image.name.lower() | Sets flags and regions? | Something
 
 ### Has TILES, LIGHT
 line 1338-1341, 1435-1438 (repeats because of giant if hasanim block {?})
@@ -162,7 +162,6 @@ Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
 1350, 1447| `if not INVISIBLE and DYNAMIC and not self.iscockpit and (self.additive_lod or object.Layer&1) and not mode&Mesh.FaceModes.DYNAMIC` | Since DYNAMIC is by default on, we need to turn it off. Dumb. Writes, ATTR_hard | mat.xplane.solid_camera = True
 
 ### Game Properties Of Note
-`if has_prop(object,'deck') and int(get_prop(object,'deck','0')):, write ATTR_hard_deck | mat.xplane.deck = True`
 
 has_prop | type | default | Dest
 ---------|------|---------|-----
@@ -188,7 +187,7 @@ has_prop | type | default | Dest
 'ATTR_draw_disable'| check exists | not mat.xplane.draw
 'ATTR_solid_camera'| check exists | mat.xplane.solid_camera
 'surface'| str|"", | mat.xplane.surfaceType
-'deck'| bool like|False | mat.xplane.deck (shown when a surface type is shown)
+'deck'| bool like, True if value is 0|False | mat.xplane.deck (shown when a surface type is chosen)
 'up_norm'| int or float|0| Makes Normals face up always? `if up_nrm: norm=Vertex(0,0,1, anim_matrix from makeAnim)`
 'ATTR_no_blend'|int or float| 0.5 | mat.xplane.blendRatio
 'ATTR_shadow_blend'|int or float| 0.5 | blendRatio
