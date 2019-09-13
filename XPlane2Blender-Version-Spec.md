@@ -33,7 +33,7 @@ Type (in order of precedence)|Description
 "beta"   | For beta cycle
 "rc"     | Stands for "release candidate", used for when we count a version of the software as a full public release
 
-Another indicator of how safe it is to use this version on production scenes. Legacy build refers to anything less than 3.4.0-beta.5 - specifically "2.49.2", "3.3.12" or "3.4.0" in there.
+Another indicator of how safe it is to use this version on production scenes. Legacy build refers to anything less than 3.4.0-beta.5 - specifically "2.49.2", "3.2", "3.20.0"-"3.20.14", "3.3.0" - "3.3.13", or "3.4.0".
 
 The 2.49 scripts actually had several version numbers, but for our purposes we just want to communicate this file was once converted.
 
