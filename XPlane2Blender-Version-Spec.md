@@ -26,14 +26,16 @@ Used to tell Blender the version of the addon, communicate to users the major di
 - A string of from the legal build_types (see table below)
 
 Type (in order of precedence)|Description
-|---|---|
+|--------|---|
 "legacy" | Legacy build numbers, blender addon version will be only valid information.
-"dev" | Unstable pre-alpha development build
-"alpha" | For alpha cycle
-"beta" | For beta cycle
-"rc" | Stands for "release candidate", used for when we count a version of the software as a full public release
+"dev"    | Unstable pre-alpha development build
+"alpha"  | For alpha cycle
+"beta"   | For beta cycle
+"rc"     | Stands for "release candidate", used for when we count a version of the software as a full public release
 
-Another indicator of how safe it is to use this version on production scenes. Legacy build refers to anything less than 3.4.0-beta.5. Any builds previous to then will only have "3.3.12" or "3.4.0" in there.
+Another indicator of how safe it is to use this version on production scenes. Legacy build refers to anything less than 3.4.0-beta.5 - specifically "2.49.2", "3.3.12" or "3.4.0" in there.
+
+The 2.49 scripts actually had several version numbers, but for our purposes we just want to communicate this file was once converted.
 
 ### Build Type Version
 - An int representing which iteration in the development cycle of the chosen build type
