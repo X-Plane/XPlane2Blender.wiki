@@ -13,7 +13,7 @@ It is __an extremely good idea__ to let Blender install and remove addons for yo
 4. Click `"Install from File..."`, ensure `"Overwrite"` is checked
 5. Use the Blender file picker to select the .zip file you downloaded in step 1
 6. Ensure the addon is enabled (the check in the checkbox next to the words "Import-Export: Export: X-Plane (.obj)")
-[[images/addon_panel_addon_enabled.png]]
+![addons_panel_addon_enabled](https://user-images.githubusercontent.com/5393207/99404391-904da300-28b9-11eb-923a-b3c0ba9b2424.png)
 7. **Restart Blender**, even if you see the correct UI!
 8. Look in the Scene Properties to see that your version matches the file you downloaded
 
