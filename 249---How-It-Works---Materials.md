@@ -84,15 +84,19 @@ Materials are far less used in 2.49. They are only used (per object or, gulp, pe
 
 A list of buttons that concern us:
 
-2.49 Location             | 2.49 API Name             | 2.7x Material Location*   | Blender 2.7x API Name
+2.49 Location             | 2.49 API Name             | 2.7x Material Location*       | Blender 2.7x API Name
 --------------------------|---------------------------|-------------------------------|-----------------------
-Texture Face > Collision  | Mesh.FaceModes.DYNAMIC    | [ ] Physics                   | game_settings.physics
-Texture Face > Invisible  | Mesh.FaceModes.INVISIBLE  | Game Settings > Invisible     | game_settings.invisible
-Texture Face > Light      | Mesh.FaceModes.LIGHT      | Hidden, material.c, line 1862 | Not exposed***
-Texture Face > Shadow     | Mesh.FaceModes.SHADOW     | Game Settings > Face Orientation > Shadow | game_settings.face_orientation = "SHADOW"
 Texture Face > Tex        | Mesh.FaceModes.TEX        | Hidden, material.c, line 1856 | Not exposed***
 Texture Face > Tiles      | Mesh.FaceModes.TILES      | Parse name, find flag         | Not exposed***
-Texture Face > Two side   | Mesh.FaceModes.TWOSIDE    | Game Settings > Backface Culling | game_settings.use_backface_culling
+Texture Face > Light      | Mesh.FaceModes.LIGHT      | Hidden, material.c, line 1862 | Not exposed***
+Texture Face > Invisible  | Mesh.FaceModes.INVISIBLE  | Game Settings > Invisible     | game_settings.invisible
+Texture Face > Collision  | Mesh.FaceModes.DYNAMIC    | [ ] Physics                   | game_settings.physics
+Texture Face > Two Side   | Mesh.FaceModes.TWOSIDE    | Game Settings > Backface Culling          | game_settings.use_backface_culling
+Texture Face > Shadow     | Mesh.FaceModes.SHADOW     | Game Settings > Face Orientation > Shadow | game_settings.face_orientation = "SHADOW"
+
+2.49 Location             | 2.49 API Name             | 2.7x Material Location*       | Blender 2.7x API Name
+--------------------------|---------------------------|-------------------------------|-----------------------
+Texture Face > Alpha      | Mesh.FaceTranspModes.ALPHA| Game Settings > Alpha Blend > Alpha       | game_settings.alpha_blend = "ALPHA"
 Texture Face > Clip Alpha | Mesh.FaceTranspModes.CLIP | Game Settings > Alpha Blend > Alpha Clip? | game_settings.alpha_blend = "CLIP"
 
 *Texture Face = Select Mesh > Edit Mode > Select Face > Editing (aka Data) > Texture Face
@@ -112,21 +116,20 @@ Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 
 Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 -------|----------|-------------|---------
-1316+  |`if hasanim and TEX and has_prop('ATTR_shadow_blend')`                                              | Writes `ATTR_shadow_blend 0.5` (default)   | mat.xplane.blend_v1000 = "shadow"
-1316+  |`if hasanim and TEX and has_prop('GLOBAL_shadow_blend')`                                            | Writes `GLOBAL_shadow_blend 0.5` (default) | mat.xplane.blend_v1000 = "shadow"
-1416+  |`if TEX and f.transp == Mesh.FaceTranspModes.ALPHA and has_prop("ATTR_shadow_blend")`   | Writes `ATTR_shadow_blend 0.5` (default)   | mat.xplane.blend_v1000 = "shadow"
-1416+  |`if TEX and f.transp == Mesh.FaceTranspModes.ALPHA and has_prop("GLOBAL_shadow_blend")` | Writes `GLOBAL_shadow_blend 0.5` (default) | mat.xplane.blend_v1000 = "shadow"
+1320, 1416   |`if TEX and f.transp == Mesh.FaceTranspModes.ALPHA and has_prop("ATTR_shadow_blend")`   | Writes `ATTR_shadow_blend 0.5` (default)   | mat.xplane.blend_v1000 = "shadow"
+1322, 1419   |`if TEX and f.transp == Mesh.FaceTranspModes.ALPHA and has_prop("GLOBAL_shadow_blend")` | Writes `GLOBAL_shadow_blend 0.5` (default) | mat.xplane.blend_v1000 = "shadow"
 
 Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 -------|----------|-------------|---------
-1423+  | `if TEX and f.transp == Mesh.FaceTranspModes.CLIP and has_prop("ATTR_no_blend")`   | Writes `ATTR_no_blend 0.5` (default)   | mat.xplane.blend_v1000 = "off"
-1423+  | `if TEX and f.transp == Mesh.FaceTranspModes.CLIP and has_prop("GLOBAL_no_blend")` | Writes `GLOBAL_no_blend 0.5` (default) | mat.xplane.blend_v1000 = "off"
+1327, 1424 | `if TEX and f.transp == Mesh.FaceTranspModes.CLIP and has_prop("ATTR_no_blend")`   | Writes `ATTR_no_blend 0.5` (default)   | mat.xplane.blend_v1000 = "off"
+1327, 1426 | `if TEX and f.transp == Mesh.FaceTranspModes.CLIP and has_prop("GLOBAL_no_blend")` | Writes `GLOBAL_no_blend 0.5` (default) | mat.xplane.blend_v1000 = "off"
 
 #### Panel Regions
 Line # | 2.49 Use | 2.49 Effect | 2.78 Use
 ---|---------|-------------|---------
-1343+| if TEX and self.ispanelok and mode&Mesh.FaceModes.TEX: | Sets flags and regions | None? 
-1347: elif f.image and 'panel.' in f.image.name.lower():
+1343+| `if TEX and self.ispanelok and mode&Mesh.FaceModes.TEX`  | Sets flags and regions | None? 
+1347| `if TEX and f.image and 'panel.' in f.image.name.lower()` | Sets PANEL, enables others to write `ATTR_(no)_cockpit`, `ATTR_cockpit_region`, `ATTR_manip_panel`
+
 
 ### Has TILES, LIGHT
 line 1338-1341, 1435-1438 (repeats because of giant if hasanim block {?})
@@ -136,33 +139,30 @@ line 1338-1341, 1435-1438 (repeats because of giant if hasanim block {?})
  `if TEX and (doesn't have TILES or LIGHT) or self.iscockpit` | Writes `ATTR_poly_os` | mat.xplane.poly_os = 2 (see line 1752)
  `if TEX and (has TILES or LIGHT) and has_prop("ATTR_draped")` | Writes `ATTR_draped` | mat.xplane.draped = True
 
+### Has INVISIBLE
+Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
+-------------|-----------|----------------------|---------
+1266 | `if not INVISIBLE` | Prevents geometry for this {face? This Object?} from becoming part of VT Table | mat.xplane.draw = False, a small performance hit until we can implement #409
+1300, 1396| `if not INVISIBLE, append material` | write ATTR_diffuse_rgb, ATTR_emission_rgb, ATTR_shiny_rat | if INVISIBLE we don't get to here anyway
+            
+### Has DYNAMIC
+Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
+-------------|-----------|----------------------|---------
+1350, 1447| `if not INVISIBLE and not self.iscockpit and (self.additive_lod or object.Layer&1) and not DYNAMIC` | DYNAMIC = True by default, DYNAMIC = False semantically means on. Writes, `ATTR_hard` | mat.xplane.solid_camera = True
+
+### Has TWOSIDE
+Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
+-------------|-----------|----------------------|---------
+1334, 1431   | `if TWOSIDE write ATTR_cull` | writes ATTR_cull | None. We don't use ATTR_cull or ATT_no_cull. Easy!
+
 ### Has SHADOW
 Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
 -------------|-----------|----------------------|---------
 903          | if instanced and not DRAPED and SHADOW, set GLOBAL_no_shadow | None, we turn on GLOBAL_no_shadow differently
 1354, 1452   | if SHADOW | Writes `ATTR_shadow` | We don't have ATTR_shadow!
 
-### Has INVISIBLE
-Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
--------------|-----------|----------------------|---------
-1266 | `if not INVISIBLE` | Prevents geometry for this {face? This Object?} from becoming part of VT Table | We will have to uncheck "Draw Linked Objects". Small performance hit. Or! We can implement #409
-1300, 1396| `if not INVISIBLE, append material` | write ATTR_diffuse_rgb, ATTR_emission_rgb, ATTR_shiny_rat | if INVISIBLE we don't get to here anyway
-            
-### Has TWOSIDE
-Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
--------------|-----------|----------------------|---------
-1334, 1431   | `if TWOSIDE write ATTR_cull` | writes ATTR_cull | None. We don't use ATTR_cull or ATT_no_cull. Easy!
 
-### Has DYNAMIC
-Line #       | 2.49 Use  | 2.49 Effect          | 2.78 Use
--------------|-----------|----------------------|---------
-1350, 1447| `if not INVISIBLE and DYNAMIC and not self.iscockpit and (self.additive_lod or object.Layer&1) and not mode&Mesh.FaceModes.DYNAMIC` | Since DYNAMIC is by default on, we need to turn it off. Dumb. Writes, ATTR_hard | mat.xplane.solid_camera = True
-
-
-
-
-### Game Properties Of Note
-`if has_prop(object,'deck') and int(get_prop(object,'deck','0')):, write ATTR_hard_deck | mat.xplane.deck = True`
+### Game Properties We Care About
 
 has_prop | type | default | Dest
 ---------|------|---------|-----
@@ -185,14 +185,14 @@ has_prop | type | default | Dest
 
 has_prop | type | default | Dest
 ---------|------|---------|-----
-'ATTR_draw_disable'| check exists | not mat.xplane.draw
-'ATTR_solid_camera'| check exists | mat.xplane.solid_camera
-'surface'| str|"", | mat.xplane.surfaceType
-'deck'| bool like|False | mat.xplane.deck (shown when a surface type is shown)
-'up_norm'| int or float|0| Makes Normals face up always? `if up_nrm: norm=Vertex(0,0,1, anim_matrix from makeAnim)`
-'ATTR_no_blend'|int or float| 0.5 | mat.xplane.blendRatio
-'ATTR_shadow_blend'|int or float| 0.5 | blendRatio
-'ATTR_draped'| bool? check exists | None |mat.xplane.draped
+'ATTR_draw_disable' | check exists       | None  | not mat.xplane.draw, for us (for now until #409) it is an alternative for INVISIBLE
+'ATTR_solid_camera' | check exists       | None  | None, used internally for error checking
+'surface'           | str                | ""    | mat.xplane.surfaceType
+'deck'              | bool like          | False | mat.xplane.deck (shown when a surface type is shown)
+'up_norm'           | int or float       | 0     | Makes Normals face up always? `if up_nrm: norm=Vertex(0,0,1, anim_matrix from makeAnim)`
+'ATTR_no_blend'     | int or float       | 0.5   | mat.xplane.blendRatio
+'ATTR_shadow_blend' | int or float       | 0.5   | mat.xplane.blendRatio
+'ATTR_draped'       | bool? check exists | None  | mat.xplane.draped
 
 ### 
 
