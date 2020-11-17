@@ -1,5 +1,3 @@
-# Installation
-
 ## Download and Install Blender
 Go to [the Blender home page](https://www.blender.org/download/) and download Blender. For specific OS questions, [read the Blender Manual](https://docs.blender.org/manual/en/latest/getting_started/installing/index.html). If you need to use Blender 2.79 or older you'll need to pick your XPlane2Blender version accordingly.
 
