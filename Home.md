@@ -3,6 +3,7 @@ This is the new manual, slowly replacing the content on the [gitbooks manual](./
 
 ## User Manual Pages
 * [Installation](https://github.com/X-Plane/XPlane2Blender/wiki/Installation)
+* [Reporting a bug](https://github.com/X-Plane/XPlane2Blender/wiki/I-Think-I've-Found-a-Bug)
 
 ## 2.49 Converter Development Pages
 * Anything starting with 249.
