@@ -20,7 +20,7 @@ Eventually [Marginal continued development on the original script](https://githu
 
 The port to Blender 2.6 includes a refacture in terms of workflow and internal data-structures to make the script more usable and flexible to adopt faster to future versions of X-Plane.
 
-Eventually @tngreene took over from der_On. @bsupnik helps sometimes too, but shouldn't be bothered with bug reports. It is compatible with X-Plane 9 - the latest version of X-Plane.
+Eventually @tngreene took over from der_On. @bsupnik helps sometimes too, but shouldn't be bothered with bug reports. It is compatible with X-Plane 11.50 - the latest version of X-Plane, however you may still be able to export to X-Plane 9.
 
 ## Older (Possibly Broken) Documentation
 
